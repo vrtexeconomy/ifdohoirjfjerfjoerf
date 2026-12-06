@@ -1,0 +1,372 @@
+/* ============================================================
+   THEMES  —  dark (default) · light · liquid glass
+   Loaded on every page after the page's own <style>.
+   Pages read colours through variables, each theme just remaps them.
+   ============================================================ */
+
+:root{
+  --wc:255,255,255;        /* "white" used for subtle surfaces / borders (RGB triplet)   */
+  --inkc:234,246,251;      /* text colour as RGB triplet                                  */
+  --wellc:0,0,0;           /* inset wells (chat, lists)                                   */
+  --strong:#fff;           /* headings / emphasised text                                  */
+  --accent:#7fe0f5;
+  --accent2:#7fe8cf;
+  --on-accent:#013a58;     /* text on top of accent coloured fills                        */
+  --bg-deep:#012a41;
+  /* liquid glass knobs (all set by the Customize panel, see theme.js -> Glass) */
+  --lg-tint:31,95,174;      /* tint colour (RGB triplet)                                    */
+  --lg-deep:0,52,84;       /* colour the thick rim absorbs towards                         */
+  --lg-tint-a:.10;         /* strength of the colour wash                                  */
+  --lg-body:2,32,54;       /* neutral body of the glass (milkiness)                        */
+  --lg-body-a:.24;         /* 1 - transparency                                             */
+  --lg-blur:14px;          /* frost - follows transparency (theme.js)                      */
+  --lg-blur-nav:24px;      /* header frost                                                 */
+  --lg-nav-a:.34;          /* header body opacity                                          */
+  --lg-refl:1;             /* (fixed) strength of the soft sky light behind the glass             */
+  --lg-glow:1;             /* 1 = a soft glow follows the pointer over glass (Settings toggle)    */
+  --lg-edge:.3;            /* how much the thick rim of the glass darkens (absorption)            */
+  --lg-milk:0;             /* milky scatter of frosted glass (0 clear .. .1 frosted)              */
+  --e-out:cubic-bezier(.16,1,.3,1);
+  --e-spring:cubic-bezier(.34,1.45,.64,1);
+  --e-smooth:cubic-bezier(.4,0,.2,1);
+  color-scheme:dark;
+}
+
+/* ---------------- LIGHT ---------------- */
+html[data-theme=light]{
+  --bg:#eaf3fe;
+  --panel:#f9fcff;
+  --panel-deep:#f9fcff;
+  --panel-soft:#f2f8ff;
+  --ink:#12262f;
+  --muted:#4a6676;
+  --brd:rgba(18,52,74,.12);
+  --wc:18,52,74;
+  --inkc:18,38,47;
+  --wellc:18,52,74;
+  --strong:#06181f;
+  --accent:#0a6d92;
+  --accent2:#0a7a64;
+  --on-accent:#ffffff;
+  --bg-deep:#dbe8f8;
+  color-scheme:light;
+}
+html[data-theme=light] body{font-weight:400;color:var(--ink)}
+html[data-theme=light] ::selection{background:rgba(10,109,146,.2);color:var(--strong)}
+html[data-theme=light] .bg{
+  background:
+    radial-gradient(1000px 640px at 4% -14%, #d2e5fc 0%, rgba(210,229,252,0) 62%),
+    radial-gradient(820px 600px at 100% -6%, #dbeafd 0%, rgba(219,234,253,0) 58%),
+    linear-gradient(180deg,#f1f7ff 0%,#e4eefb 100%);
+}
+html[data-theme=light] .glow{background:radial-gradient(circle at center, rgba(90,150,240,.16), rgba(90,150,240,0) 62%)}
+
+/* header */
+html[data-theme=light] .nav-inner{
+  background:rgba(244,249,255,.88) !important;border-color:rgba(18,52,74,.1);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 1px 0 #fff inset,0 1px 2px rgba(18,52,74,.06),0 14px 34px -16px rgba(18,52,74,.28) !important}
+html[data-theme=light] .nav-inner::after{box-shadow:none}
+html[data-theme=light] .brand-logo{box-shadow:0 0 0 1px rgba(18,52,74,.1),0 4px 12px rgba(18,52,74,.18)}
+html[data-theme=light] .brand-text strong{color:var(--strong)}
+html[data-theme=light] .nav-links a{color:#365363}
+html[data-theme=light] .nav-links a:hover,html[data-theme=light] .nav-links a.active{color:var(--strong)}
+html[data-theme=light] .nav-links a::after{background:linear-gradient(90deg,#0a6d92,#0a7a64)}
+
+/* type */
+html[data-theme=light] .serif{background-image:linear-gradient(115deg,#064f6a 0%,#0a6d92 50%,#0a7a64 100%)}
+html[data-theme=light] :is(h1,h2,h3,h4){color:var(--strong)}
+html[data-theme=light] .header-text p,html[data-theme=light] .dash-card p{color:#3e5a69}
+html[data-theme=light] .eyebrow{color:#2c4857;border-color:rgba(18,52,74,.12);box-shadow:0 2px 8px -4px rgba(18,52,74,.2)}
+html[data-theme=light] .eyebrow .dot,html[data-theme=light] .eyebrow i{background:#0a7a64 !important;box-shadow:0 0 8px rgba(10,122,100,.5) !important}
+html[data-theme=light] :is(.marquee-track span,.foot-inner,.stat span,.field label,.modal-note){color:var(--muted)}
+html[data-theme=light] .marquee-track span::after{color:rgba(10,122,100,.55)}
+html[data-theme=light] .foot-links a:hover{color:var(--strong)}
+
+/* surfaces */
+html[data-theme=light] :is(.dash-card,.card,.stats,.excom-card,.info-card,.step-card,.media-card,.yt-post,.quote-card){
+  background:#f9fcff;border-color:rgba(18,52,74,.11);
+  box-shadow:0 1px 2px rgba(18,52,74,.05),0 16px 34px -22px rgba(18,52,74,.28) !important}
+html[data-theme=light] :is(.dash-card,.card,.excom-card):hover{
+  border-color:rgba(10,109,146,.34) !important;
+  box-shadow:0 1px 2px rgba(18,52,74,.06),0 22px 44px -22px rgba(18,52,74,.36) !important}
+html[data-theme=light] .streak-card:hover{border-color:rgba(10,109,146,.4) !important;box-shadow:0 22px 44px -22px rgba(10,109,146,.4) !important}
+html[data-theme=light] .streak-number{color:var(--accent);text-shadow:none}
+html[data-theme=light] .streak-card:hover .streak-number{text-shadow:none}
+html[data-theme=light] .freeze-badge{background:#ecf3fd;border-color:rgba(18,52,74,.12);color:#2c4857}
+html[data-theme=light] .action-card{background:#f8fbff;border:1.5px dashed rgba(10,109,146,.3)}
+html[data-theme=light] .action-card:hover{background:#fff;border-color:rgba(10,109,146,.55)}
+html[data-theme=light] .meeting-item,html[data-theme=light] .ticket-item{background:#f3f8ff;border-color:rgba(18,52,74,.1)}
+html[data-theme=light] .meeting-item.mi:hover{background:#fff;border-color:rgba(10,109,146,.34);box-shadow:0 10px 26px -18px rgba(18,52,74,.3)}
+html[data-theme=light] .meeting-item.mi.open{background:#fff;border-color:rgba(10,109,146,.4);box-shadow:0 20px 44px -26px rgba(18,52,74,.4)}
+html[data-theme=light] .mi-date{background:#fff;border-color:rgba(18,52,74,.12)}
+html[data-theme=light] .meeting-item.open .mi-date{background:rgba(10,122,100,.1);border-color:rgba(10,122,100,.4)}
+html[data-theme=light] .mi-chip{background:#e8f1fc;border-color:rgba(18,52,74,.1);color:#4a6676}
+html[data-theme=light] .mi-chip.past{opacity:1;color:#6a8190;background:#edf2fa}
+html[data-theme=light] .mi-chip.soon{color:#08705b;background:rgba(10,122,100,.1);border-color:rgba(10,122,100,.3)}
+html[data-theme=light] .mi-chip.now{color:#fff;background:var(--accent2)}
+html[data-theme=light] .mi-body .meeting-details{border-top-color:rgba(18,52,74,.1)}
+html[data-theme=light] .meeting-info-label{color:var(--accent)}
+html[data-theme=light] .meeting-info-text,html[data-theme=light] .streak-detail-section div{color:#2c4553}
+html[data-theme=light] .set-kv{background:#eff6ff;border-color:rgba(18,52,74,.1)}
+html[data-theme=light] .settings-sec{border-top-color:rgba(18,52,74,.1)}
+html[data-theme=light] .modal-backdrop{background:rgba(206,224,247,.74) !important}
+html[data-theme=light] .modal-card,html[data-theme=light] .attendance-card{background:#f9fcff;box-shadow:0 40px 80px -30px rgba(18,52,74,.45) !important;border-color:rgba(18,52,74,.12) !important}
+html[data-theme=light] .modal-close{background:#e8f1fc;color:#2c4857}
+html[data-theme=light] .image-viewer-card .modal-close{color:#fff;background:rgba(0,0,0,.45)}
+html[data-theme=light] .profile-pic{box-shadow:0 20px 40px -18px rgba(18,52,74,.45),0 0 0 1px rgba(18,52,74,.08)}
+
+/* controls */
+html[data-theme=light] :is(.btn-primary,.btn-login,.btn-schedule,.btn-profile,.yt-send){
+  background:linear-gradient(180deg,#128db5,#0a6a8f) !important;color:#fff !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 12px 24px -14px rgba(10,109,146,.75) !important}
+html[data-theme=light] :is(.btn-primary,.btn-login)::before{background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.5) 48%,transparent 64%) !important}
+html[data-theme=light] .btn-profile-pic{border-color:rgba(255,255,255,.55)}
+html[data-theme=light] .btn-nav{background:#e6f0fc;border:1px solid rgba(18,52,74,.14);color:var(--strong)}
+html[data-theme=light] .btn-nav:hover{background:#d8e6f7;box-shadow:0 8px 18px -10px rgba(18,52,74,.35)}
+html[data-theme=light] .btn-edit{background:rgba(10,109,146,.09);border-color:rgba(10,109,146,.3);color:#085b7a}
+html[data-theme=light] .btn-edit:hover{background:rgba(10,109,146,.16)}
+html[data-theme=light] .btn-attendance{background:rgba(10,122,100,.09);border-color:rgba(10,122,100,.3);color:#08705b}
+html[data-theme=light] .btn-attendance:hover{background:rgba(10,122,100,.16)}
+html[data-theme=light] :is(.btn-cancel,.btn-absent,.close-ticket-btn,.remove-img-btn,.yt-danger){background:rgba(210,60,60,.08);border-color:rgba(190,55,55,.28);color:#b3302f}
+html[data-theme=light] :is(.btn-cancel,.btn-absent):hover{background:rgba(210,60,60,.15)}
+html[data-theme=light] .btn-present{background:var(--accent2);color:#fff}
+html[data-theme=light] .btn-present:hover{background:#08695a}
+html[data-theme=light] .theme-opt{background:#f2f8ff;border-color:rgba(18,52,74,.14)}
+html[data-theme=light] .theme-opt:hover{background:#fff}
+html[data-theme=light] .theme-opt[aria-checked=true]{background:rgba(10,109,146,.06);border-color:var(--accent);box-shadow:0 12px 26px -16px rgba(10,109,146,.65)}
+html[data-theme=light] .theme-check{background:var(--accent)}
+html[data-theme=light] .seg{background:#e4eefb;border-color:rgba(18,52,74,.12)}
+html[data-theme=light] .seg-thumb{background:var(--accent);box-shadow:0 6px 14px -6px rgba(10,109,146,.65)}
+html[data-theme=light] .seg button[aria-checked=true]{color:#fff}
+html[data-theme=light] .sw{background:#c4d6ea;border-color:transparent}
+html[data-theme=light] .sw[aria-checked=true]{background:var(--accent)}
+html[data-theme=light] .streak-detail-status.present{color:#08705b;background:rgba(10,122,100,.1);border-color:rgba(10,122,100,.3)}
+html[data-theme=light] .streak-detail-status.absent{color:#b3302f;background:rgba(210,60,60,.09);border-color:rgba(190,55,55,.3)}
+html[data-theme=light] .streak-detail-status.unmarked{background:#ecf3fd;color:var(--muted);border-color:rgba(18,52,74,.14)}
+html[data-theme=light] :is(input,textarea,select){color:var(--ink)}
+html[data-theme=light] ::placeholder{color:#7d94a2}
+html[data-theme=light] .field input:focus{background:#eaf4ff}
+html[data-theme=light] .btn-icon{background:#e6f0fc}
+@media (max-width:960px){
+  html[data-theme=light] .nav .nav-inner{border-color:rgba(18,52,74,.12);box-shadow:0 14px 30px -14px rgba(18,52,74,.35) !important}
+  html[data-theme=light] .nav .nav-inner::before{background:linear-gradient(180deg,rgba(248,252,255,.96),rgba(238,245,254,.97));box-shadow:inset 0 1px 0 #fff}
+  html[data-theme=light] .nav .nav-links{background:rgba(247,251,255,.99);border-color:rgba(18,52,74,.12);box-shadow:0 26px 50px -16px rgba(18,52,74,.38)}
+}
+
+/* ---------------- LIQUID GLASS ---------------- */
+html[data-theme=glass]{
+  --bg:#012b46;
+  --panel:rgba(255,255,255,.07);
+  --panel-deep:rgba(255,255,255,.06);
+  --panel-soft:rgba(255,255,255,.09);
+  --muted:#b6d8e8;
+  --brd:rgba(255,255,255,.14);
+  --bg-deep:#012a41;
+}
+/* same sky as dark mode (light pours in from the top-left), a touch brighter so the glass has something to bend */
+html[data-theme=glass] .bg{
+  background:
+    radial-gradient(900px 640px at 8% -12%, #0a7cae 0%, rgba(10,124,174,0) 62%),
+    radial-gradient(780px 620px at 97% -2%, #1766c4 0%, rgba(23,102,196,0) 58%),
+    radial-gradient(1100px 820px at 50% 118%, #0a3f88 0%, rgba(10,63,136,0) 66%),
+    linear-gradient(180deg,#01375a,#012a45);
+}
+/* light blue tone: a brighter, airier sky for the glass to bend */
+html[data-theme=glass][data-glass-tone=light]{--bg:#0f6aa8;--bg-deep:#0d5a92}
+html[data-theme=glass][data-glass-tone=light] .bg{
+  background:
+    radial-gradient(900px 640px at 8% -12%, #7fd0ff 0%, rgba(127,208,255,0) 62%),
+    radial-gradient(780px 620px at 97% -2%, #5aa2ff 0%, rgba(90,162,255,0) 58%),
+    radial-gradient(1100px 820px at 50% 118%, #2f78d0 0%, rgba(47,120,208,0) 66%),
+    linear-gradient(180deg,#1d86c6,#0f5f9e);
+}
+html[data-theme=glass] .glow{display:block;background:radial-gradient(circle at center, rgba(70,195,245,.46), rgba(70,195,245,0) 62%)}
+
+/* every glass slab. One dial (Transparency) decides what kind of glass it is:
+     100%  clear liquid glass - the page behind is bent at the rim (SVG displacement, see liquid.js), barely blurred
+       0%  frosted glass      - the page behind is scattered by a heavy blur, no bending, a soft milky body
+   There are NO highlight lines, glints or specular rims: the form comes from refraction, the soft darkening of
+   the thick rim and the drop shadow. The only light is the optional glow that follows the pointer. */
+html[data-theme=glass] :is(.dash-card,.modal-card,.attendance-card,.media-card,.yt-post,.yt-sheet,.quote-card,.card,.stats,.excom-card,.info-card,.step-card){
+  --mx:50%;--my:50%;--gl:0;
+  background-color:rgba(var(--lg-body),var(--lg-body-a)) !important;
+  background-image:
+    radial-gradient(340px circle at var(--mx) var(--my), rgba(255,255,255,calc(.14 * var(--gl) * var(--lg-glow))), rgba(255,255,255,0) 62%),
+    linear-gradient(rgba(255,255,255,var(--lg-milk)),rgba(255,255,255,var(--lg-milk))),
+    linear-gradient(rgba(var(--lg-tint),var(--lg-tint-a)),rgba(var(--lg-tint),var(--lg-tint-a))) !important;
+  border-color:transparent !important;
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(1.5) brightness(.97);
+  backdrop-filter:blur(var(--lg-blur)) saturate(1.5) brightness(.97);
+  box-shadow:
+    inset 0 0 30px 2px rgba(var(--lg-deep),var(--lg-edge)),
+    0 26px 46px -20px rgba(0,10,22,.6), 0 2px 8px rgba(0,10,22,.22) !important;
+}
+html[data-theme=glass] :where(.dash-card,.stats,.excom-card,.info-card,.step-card,.media-card,.yt-post){position:relative}
+/* no specular rim line anywhere */
+html[data-theme=glass] :is(.dash-card,.modal-card,.attendance-card,.media-card,.yt-post,.quote-card,.card,.stats,.excom-card,.info-card,.step-card)::before,
+html[data-theme=glass] .nav-inner::after{content:none !important;display:none !important}
+html[data-theme=glass] .dash-card:hover,html[data-theme=glass] .card:hover,html[data-theme=glass] .excom-card:hover{border-color:transparent !important}
+html[data-theme=glass] .action-card{border:1px dashed rgba(255,255,255,.28) !important}
+
+/* ----- header: a real frosted pane. It follows the Transparency slider like every other slab: the more of the
+   page that shows through, the more the glass frosts it. The glass lives on ::before so the dropdown / lens are
+   never trapped inside the backdrop filter. ----- */
+/* the entrance animation must not keep the header on a fill-forwards compositor layer, or Chrome stops
+   feeding it the page behind (backdrop-filter goes flat) */
+.nav{animation-fill-mode:backwards}
+html[data-theme=glass] .nav{will-change:auto}
+html[data-theme=glass] .nav .nav-inner{
+  isolation:isolate;--mx:50%;--my:50%;--gl:0;
+  background:transparent !important;border-color:transparent !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  box-shadow:0 22px 40px -22px rgba(0,10,22,.7),0 2px 8px rgba(0,10,22,.25) !important}
+html[data-theme=glass] .nav .nav-inner::before{
+  content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:
+    radial-gradient(260px circle at var(--mx) var(--my), rgba(255,255,255,calc(.12 * var(--gl) * var(--lg-glow))), rgba(255,255,255,0) 70%),
+    linear-gradient(rgba(255,255,255,var(--lg-milk)),rgba(255,255,255,var(--lg-milk))),
+    linear-gradient(rgba(var(--lg-tint),calc(var(--lg-tint-a) * .9)),rgba(var(--lg-tint),calc(var(--lg-tint-a) * .9))),
+    rgba(var(--lg-body),var(--lg-nav-a));
+  /* nav-pill.js cuts the shape of the liquid bubble out of this pane, so the bubble refracts the real page and is
+     not affected by the header's own frost / transparency */
+  -webkit-clip-path:var(--lq-hole,none);clip-path:var(--lq-hole,none);
+  /* liquid.js puts the refraction filter in --lq-bf (Chromium); everyone else gets plain frosted glass */
+  -webkit-backdrop-filter:var(--lq-bf, blur(var(--lg-blur-nav)) saturate(1.6) brightness(.95));
+  backdrop-filter:var(--lq-bf, blur(var(--lg-blur-nav)) saturate(1.6) brightness(.95));
+  box-shadow:inset 0 0 26px 2px rgba(var(--lg-deep),var(--lg-edge))}
+html[data-theme=glass] .nav-links a::after{display:none}
+html[data-theme=glass] .nav-links a{z-index:1}
+
+/* the header bubble (nav-pill.js): ONE glass surface whose outline is rebuilt every frame as a liquid
+   (metaball) shape - the main pill that sits behind the current page, plus a small bud that splits off to
+   the link you hover, joined by a stretching mercury bridge. The outline is a clip-path; the depth shading is an SVG
+   stroke of that same outline. No rim light, no glints. */
+.nav-lens{display:none}
+html[data-theme=glass] .nav-lens{
+  display:block;position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2;opacity:0;
+  /* fallback for browsers that cannot refract (nav-pill.js swaps in the real refraction on Chromium). The bubble has its
+     OWN fixed glass: it does not follow the Transparency slider. */
+  -webkit-backdrop-filter:blur(3px) saturate(1.4);backdrop-filter:blur(3px) saturate(1.4);
+  transition:opacity .12s ease}
+html[data-theme=glass] .nav-lens.on{opacity:1}
+.nav-lens svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;display:block}
+.nav-lens path{vector-effect:non-scaling-stroke}
+html[data-theme=glass] .nav-links a[aria-current]{color:var(--strong)}
+@media (min-width:961px){ html[data-theme=glass] .nav-links{position:relative} }
+
+/* things sitting on glass: soft droplets, no highlight lines */
+html[data-theme=glass] :is(.btn-nav,.btn-edit,.btn-attendance,.btn-cancel,.btn-absent,.support-tab,.yt-chip,.freeze-badge,.eyebrow,.modal-close,.btn-icon){
+  --gl:0;
+  background-image:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,calc(.2 * var(--gl) * var(--lg-glow))),rgba(255,255,255,0) 70%);
+  box-shadow:inset 0 -6px 10px -6px rgba(var(--lg-deep),.3),0 8px 16px -10px rgba(0,10,22,.6);
+}
+html[data-theme=glass] :is(.btn-primary,.btn-login,.btn-schedule,.btn-profile){
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(206,240,252,.84)) !important;
+  box-shadow:0 12px 26px -12px rgba(100,220,255,.55) !important;
+}
+/* the sweeping shine across primary buttons */
+html[data-theme=glass] :is(.btn-primary,.btn-login)::before{display:none !important}
+html[data-theme=glass] .meeting-item,
+html[data-theme=glass] .ticket-item,
+html[data-theme=glass] .rsvp-info-box,
+html[data-theme=glass] .chat-container,
+html[data-theme=glass] .attendance-list{
+  box-shadow:inset 0 -10px 16px -12px rgba(var(--lg-deep),.25);
+}
+html[data-theme=glass] .modal-backdrop{background:rgba(0,24,44,.55) !important;backdrop-filter:blur(6px) saturate(1.2);-webkit-backdrop-filter:blur(6px) saturate(1.2)}
+
+/* ----- coloured light: soft blue light pours in from the sides of the screen, every side a different shade.
+   Pure glow, no lines or beams. The glass slabs refract all of it. ----- */
+.lq-light{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+html[data-theme=glass] .lq-light{display:block}
+.lq-light>*{position:absolute;border-radius:50%;will-change:transform,opacity}
+.lq-side{width:62vmax;height:62vmax;opacity:.9}
+/* left edge: cyan-blue */
+.lq-side.l{left:-34vmax;top:6vh;background:radial-gradient(closest-side,rgba(56,176,255,.5),rgba(56,176,255,.18) 48%,rgba(56,176,255,0));animation:lqSideL 26s ease-in-out infinite alternate}
+/* right edge: indigo / violet-blue */
+.lq-side.r{right:-34vmax;top:-6vh;background:radial-gradient(closest-side,rgba(110,110,255,.46),rgba(110,110,255,.16) 48%,rgba(110,110,255,0));animation:lqSideR 31s ease-in-out infinite alternate}
+/* bottom edge: teal-blue */
+.lq-side.b{left:8vw;bottom:-40vmax;width:70vmax;background:radial-gradient(closest-side,rgba(34,210,214,.38),rgba(34,210,214,.13) 50%,rgba(34,210,214,0));animation:lqSideB 36s ease-in-out infinite alternate}
+/* top edge: pale sky blue */
+.lq-side.t{left:34vw;top:-44vmax;width:56vmax;height:50vmax;background:radial-gradient(closest-side,rgba(150,210,255,.30),rgba(150,210,255,.10) 50%,rgba(150,210,255,0));animation:lqSideT 29s ease-in-out infinite alternate}
+@keyframes lqSideL{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5vw,12vh,0) scale(1.1)}}
+@keyframes lqSideR{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-5vw,16vh,0) scale(.95)}}
+@keyframes lqSideB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(14vw,-5vh,0) scale(1.12)}}
+@keyframes lqSideT{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-16vw,4vh,0) scale(1.08)}}
+html.lq-lite .lq-light>*{animation:none}
+
+/* touch ripple on glass buttons */
+.lq-ripple{position:absolute;border-radius:50%;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;
+  background:radial-gradient(circle,rgba(255,255,255,.7),rgba(255,255,255,0) 70%);transform:scale(0);opacity:.9;animation:lqRip .8s var(--e-out) forwards}
+@keyframes lqRip{to{transform:scale(18);opacity:0}}
+
+/* mobile header in glass: the dropdown is a frosted sheet too */
+@media (max-width:960px){
+  html[data-theme=glass] .nav .nav-links{
+    background:rgba(var(--lg-body),calc(.2 + var(--lg-nav-a) * .7));
+    -webkit-backdrop-filter:blur(var(--lg-blur-nav)) saturate(1.7);backdrop-filter:blur(var(--lg-blur-nav)) saturate(1.7);
+    border-color:transparent;
+    box-shadow:inset 0 0 24px 2px rgba(var(--lg-deep),var(--lg-edge)),0 28px 60px -14px rgba(0,8,16,.8)}
+}
+
+/* ============================================================
+   MOTION POLISH (all themes)
+   ============================================================ */
+html{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+button:focus-visible,.btn:focus-visible{border-radius:100px}
+
+/* modals: settle in with a soft spring, fade the card with the scrim */
+.modal-card,.attendance-card{
+  transition:transform .65s var(--e-out),opacity .4s var(--e-smooth) !important;
+  opacity:0;will-change:transform,opacity}
+.modal.open .modal-card,.modal.open .attendance-card{opacity:1}
+.modal:not(.open) .modal-card,.modal:not(.open) .attendance-card{transform:translate3d(0,28px,0) scale(.94) !important}
+.modal-backdrop{transition:opacity .45s var(--e-smooth),backdrop-filter .45s var(--e-smooth),-webkit-backdrop-filter .45s var(--e-smooth)}
+
+/* colour crossfade while the theme is being swapped (fallback for browsers without View Transitions) */
+html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{
+  transition-property:background-color,border-color,color,fill,stroke,box-shadow,opacity !important;
+  transition-duration:.55s !important;transition-timing-function:var(--e-smooth) !important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+
+/* a gentle press on every control */
+.btn:active,.btn-profile:active,.support-tab:active,.yt-chip:active,.chat-send-btn:active{transition-duration:.12s !important}
+.add-btn,.remove-img-btn,.support-tab,.yt-chip,.ticket-item,.att-row,.food-label span{transition-timing-function:var(--e-smooth)}
+
+/* steps / views fade in when they appear */
+.rsvp-step{animation:stepIn .5s var(--e-out) both}
+@keyframes stepIn{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.ticket-item:hover,.att-row:hover{translate:0 -2px}
+.ticket-item,.att-row{transition:translate .45s var(--e-out),background-color .3s var(--e-smooth),border-color .3s var(--e-smooth) !important}
+.image-gallery img{transition:transform .5s var(--e-out),box-shadow .4s var(--e-smooth),filter .4s var(--e-smooth)}
+
+/* user wants less motion (setting) or OS says so */
+html[data-motion=reduced] *,html[data-motion=reduced] *::before,html[data-motion=reduced] *::after{
+  animation-duration:.001ms !important;animation-iteration-count:1 !important;
+  transition-duration:.001ms !important;scroll-behavior:auto !important}
+html[data-motion=reduced] .lq-light *{animation:none !important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .lq-light *{animation:none !important}
+}
+
+/* text size setting */
+html[data-size=sm]{font-size:14.5px}
+html[data-size=lg]{font-size:17.5px}
+
+
+/* light: the dashed action tiles read as clean white cards */
+html[data-theme=light] .action-card{background:linear-gradient(180deg,#ffffff,#eef5ff) !important}
+html[data-theme=light] .action-icon{background:rgba(10,109,146,.09) !important;color:var(--accent) !important}
+
+/* the settings card scrolls, so its rim highlight (a child) would scroll away: the inset shadows carry the glass instead */
+html[data-theme=glass] .settings-card::before{display:none}
+
+/* Glass needs to see the page behind it. An element that keeps an opacity animation alive (fill-mode forwards/both)
+   becomes a "backdrop root" and everything inside it can no longer see the page: blur and refraction go flat.
+   So entrance animations must only fill backwards (they end on the element's natural style anyway). */
+html[data-theme=glass] .hero-visual{animation:cardIn .9s var(--ease) .5s backwards, floaty 10s ease-in-out 1.4s infinite alternate}

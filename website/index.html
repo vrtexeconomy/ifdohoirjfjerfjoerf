@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pearl Gavel Club — Find Your Voice</title>
+<script>try{var d=document.documentElement,s=localStorage;d.dataset.theme=s.getItem('pgc-theme')||'dark';var z=s.getItem('pgc-size');if(z&&z!=='md')d.dataset.size=z;if(s.getItem('pgc-motion')==='reduced')d.dataset.motion='reduced'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script src="/loader.js"></script>
+<meta name="description" content="Pearl Gavel Club is a student-led public speaking and leadership club. Practice speeches, sharpen feedback, and grow confident." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#014165;
+  --panel:#023a56;
+  --panel-deep:#012e45;
+  --panel-soft:#03455f;
+  --ink:#eaf6fb;
+  --muted:#9cc3d7;
+  --brd:rgba(255,255,255,.09);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);
+  --maxw:1180px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth; 
+  background-color:var(--bg);
+}
+
+body{
+  margin:0;
+  background-color:var(--bg);
+  color:var(--ink);
+  font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:300;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+::selection{background:rgba(120,225,255,.32);color:var(--strong)}
+
+/* ============================================================
+   PAGE WRAPPER
+   ============================================================ */
+.page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   BACKGROUND
+   ============================================================ */
+.bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(900px 640px at 8% -12%, #06658f 0%, rgba(6,101,143,0) 62%),
+    radial-gradient(780px 620px at 97% -2%, #01787e 0%, rgba(1,120,126,0) 58%),
+    radial-gradient(1100px 820px at 50% 118%, var(--bg-deep) 0%, rgba(1,42,65,0) 66%);
+}
+
+.glow{
+  position:absolute;
+  width:90vw;
+  height:90vw;
+  max-width:900px;
+  max-height:900px;
+  left:-20vw;
+  top:-20vw;
+  background:radial-gradient(circle at center, rgba(40,175,230,.35), rgba(40,175,230,0) 62%);
+  animation:drift 34s ease-in-out infinite alternate;
+}
+
+@keyframes drift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(12vw,9vh,0)}
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  padding:16px clamp(14px,4vw,40px);
+  animation:navIn .8s var(--ease) both .1s;
+}
+@keyframes navIn{
+  from{opacity:0;transform:translate3d(0,-20px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+.nav-inner{
+  position:relative;
+  max-width:var(--maxw);
+  margin:0 auto;
+  display:flex;align-items:center;gap:clamp(14px,3vw,34px);
+  padding:9px 10px 9px 18px;
+  border-radius:100px;
+  background:var(--panel-deep);
+  border:1px solid rgba(var(--wc),.07);
+  transition:border-color .4s var(--ease);
+}
+
+.nav-inner::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  z-index: -1;
+  box-shadow: 0 14px 40px rgba(0,10,20,.6);
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+  pointer-events: none;
+}
+
+.nav.scrolled .nav-inner { border-color: rgba(var(--wc),.12); }
+.nav.scrolled .nav-inner::after { opacity: 1; }
+
+/* brand */
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(140,225,255,.3);
+  transition: transform .5s var(--ease-out-expo);
+}
+.brand:hover .brand-logo { transform: scale(1.08) rotate(-4deg); }
+
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text strong{font-size:.92rem;font-weight:600;letter-spacing:.22em}
+.brand-text span{
+  font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--muted);font-weight:400;
+}
+
+/* links */
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);margin-left:auto}
+.nav-links a{
+  font-size:.87rem;letter-spacing:.03em;color:rgba(var(--inkc),.75);
+  position:relative;padding:6px 0;
+  transition:color .3s var(--ease);
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;
+  width:100%;height:1px;background:linear-gradient(90deg,var(--accent),#8ef0d8);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .4s var(--ease);
+}
+.nav-links a:hover{color:var(--strong)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  position:relative;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 26px;border-radius:100px;
+  font-size:.92rem;font-weight:500;letter-spacing:.015em;
+  cursor:pointer;overflow:hidden;white-space:nowrap;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease),
+             background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+}
+.btn:hover{transform:translate3d(0,-2px,0)}
+.btn:active{transform:translate3d(0,0,0) scale(.985)}
+
+.btn-primary{
+  background:linear-gradient(180deg,#ffffff 0%,#ddf1fa 100%);
+  color:var(--on-accent);
+  font-weight:600;
+  box-shadow:0 10px 24px -12px rgba(120,220,255,.6);
+}
+.btn-primary:hover{box-shadow:0 16px 34px -14px rgba(120,220,255,.85)}
+
+.btn-primary::before, .btn-login::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 32%,rgba(var(--wc),.75) 48%,transparent 64%);
+  transform:translate3d(-130%,0,0);
+  transition:transform .8s var(--ease);
+  pointer-events:none;
+}
+.btn-primary:hover::before, .btn-login:hover::before{transform:translate3d(130%,0,0)}
+
+.btn-login{
+  padding:11px 22px;
+  background:linear-gradient(180deg,#ffffff,#ddf1fa);
+  color:var(--on-accent);font-weight:600;font-size:.87rem;
+  box-shadow:0 8px 20px -12px rgba(120,220,255,.7);
+  margin-left:6px;
+}
+.btn-login svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+.btn-login:hover svg{transform:translate3d(3px,0,0)}
+
+/* Logged-in profile button */
+.btn-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 16px 5px 5px;
+  border-radius: 100px;
+  background: linear-gradient(180deg,#ffffff,#ddf1fa);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -12px rgba(120,220,255,.7);
+  margin-left: 6px;
+  transition:
+    transform .4s var(--ease-out-expo),
+    box-shadow .4s var(--ease);
+}
+.btn-profile:hover {
+  transform: translate3d(0,-2px,0);
+  box-shadow: 0 12px 26px -12px rgba(120,220,255,.9);
+}
+.btn-profile:active {
+  transform: scale(.97);
+  transition-duration: .15s;
+}
+.btn-profile-pic {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(1,58,88,0.15);
+  background: var(--bg-deep);
+  flex-shrink: 0;
+  transition: transform .5s var(--ease-out-expo);
+}
+.btn-profile:hover .btn-profile-pic {
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding-inline:clamp(16px,4vw,40px);
+}
+section{scroll-margin-top:110px}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 15px 7px 12px;border-radius:100px;
+  background:var(--panel-deep);
+  border:1px solid rgba(var(--wc),.09);
+  font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(var(--inkc),.85);font-weight:400;
+}
+.eyebrow .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--accent2);
+  box-shadow:0 0 8px rgba(127,232,207,.9);
+  animation:blink 2.8s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(30px, 5vw, 70px);
+  align-items: center;
+  padding-top:clamp(126px,17vh,180px);
+  padding-bottom:clamp(46px,7vh,80px);
+}
+
+.hero-copy { max-width: 700px; }
+
+.hero h1{
+  font-size:clamp(2.5rem,5.5vw,4.6rem);
+  line-height:1.04;
+  font-weight:400;
+  letter-spacing:-.035em;
+  margin:22px 0 0;
+}
+.line{display:block}
+
+.word{
+  display:inline-block;
+  opacity:0;
+  transform:translate3d(0,.7em,0);
+  animation:wordUp .75s var(--ease) forwards;
+  animation-delay:calc(.22s + var(--i) * .055s);
+}
+@keyframes wordUp{ to{opacity:1;transform:translate3d(0,0,0)} }
+
+.serif{
+  font-family:'Instrument Serif',Georgia,serif;
+  font-style:italic;font-weight:400;letter-spacing:-.01em;
+  background:linear-gradient(115deg,#ffffff 0%,#a9e9ff 45%,#8df0d6 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  padding-right:.04em;
+}
+
+.hero p.lead{
+  max-width:54ch;
+  margin:26px 0 0;
+  font-size:clamp(1rem,1.25vw,1.12rem);
+  color:rgba(var(--inkc),.75);
+  font-weight:300;
+  animation:fadeUp .9s var(--ease) both .8s;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translate3d(0,18px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+.cta-row{
+  display:flex;flex-wrap:wrap;gap:13px;
+  margin-top:36px;
+  animation:fadeUp .9s var(--ease) both .95s;
+}
+
+/* --- Right side visual (Quote Card) --- */
+.hero-visual {
+  display: flex;
+  justify-content: flex-end;
+  animation: cardIn .9s var(--ease) both .5s, floaty 10s ease-in-out 1.4s infinite alternate;
+}
+
+@keyframes cardIn { from { opacity: 0; transform: translate3d(0, 30px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes floaty { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -12px, 0); } }
+
+.quote-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 34px;
+  border-radius: 26px;
+  background: var(--panel);
+  border: 1px solid rgba(var(--wc),.1);
+  box-shadow: 0 30px 60px -30px rgba(0,10,20,.85);
+}
+
+.quote-mark {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 5rem;
+  line-height: 0.8;
+  color: rgba(140, 235, 255, 0.25);
+  display: block;
+  margin-bottom: -10px;
+}
+
+.quote-text {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.35;
+  color:var(--strong);
+  margin: 0 0 24px;
+}
+
+.quote-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.quote-author::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--muted);
+}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+.marquee{
+  position:relative;
+  padding:16px 0;
+  border-top:1px solid rgba(var(--wc),.07);
+  border-bottom:1px solid rgba(var(--wc),.07);
+  background:rgba(var(--wc),.02);
+  overflow:hidden;
+}
+
+.marquee::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 12%;
+  z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 0%, transparent 100%);
+}
+.marquee::after {
+  content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 12%;
+  z-index: 2; pointer-events: none;
+  background: linear-gradient(-90deg, var(--bg) 0%, transparent 100%);
+}
+
+.marquee-track{
+  display:flex;width:max-content;
+  animation:scrollX 38s linear infinite;
+  will-change:transform;
+}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollX{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+.marquee-track span{
+  display:inline-flex;align-items:center;gap:26px;
+  padding-right:26px;
+  font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(157,194,214,.85);white-space:nowrap;
+}
+.marquee-track span::after{
+  content:'✦';color:rgba(127,232,207,.55);font-size:.75rem;
+}
+
+/* ============================================================
+   SECTIONS & CARDS
+   ============================================================ */
+.section{padding-block:clamp(64px,10vh,110px)}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(28px,5vw,70px);
+  align-items:start;
+}
+h2.title{
+  font-size:clamp(1.9rem,3.6vw,3rem);
+  line-height:1.1;
+  letter-spacing:-.03em;
+  font-weight:400;
+  margin:18px 0 0;
+}
+.about-grid p{
+  margin:0 0 18px;
+  color:rgba(var(--inkc),.72);
+  font-size:1.02rem;
+  max-width:56ch;
+}
+.about-grid p strong{color:var(--strong);font-weight:500}
+
+/* Program Cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(228px,1fr));
+  gap:16px;
+  margin-top:clamp(34px,5vh,52px);
+}
+.card{
+  position:relative;
+  padding:26px 24px 30px;
+  border-radius:22px;
+  background:var(--panel);
+  border:1px solid var(--brd);
+  transition:transform .4s var(--ease), border-color .4s var(--ease);
+}
+.card:hover{
+  transform: translateY(-5px);
+  border-color: rgba(160,235,255,.3);
+}
+.card .num{
+  font-family:'Instrument Serif',Georgia,serif;
+  font-size:1.45rem;
+  color:rgba(127,224,245,.85);
+  line-height:1;
+  display:block;
+  margin-bottom:18px;
+}
+.card h4{margin:0 0 9px;font-size:1.06rem;font-weight:500;letter-spacing:-.01em}
+.card p{margin:0;font-size:.9rem;color:rgba(var(--inkc),.6);line-height:1.6}
+
+/* Stats */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+  margin-top:clamp(38px,6vh,60px);
+  padding:clamp(26px,4vw,38px) clamp(20px,3vw,34px);
+  border-radius:26px;
+  background:var(--panel);
+  border:1px solid var(--brd);
+}
+.stat b{
+  display:block;
+  font-size:clamp(1.65rem,3.2vw,2.4rem);
+  font-weight:600;
+  letter-spacing:-.03em;
+  line-height:1.1;
+  background:linear-gradient(120deg,#ffffff,#9fe9ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat span{
+  display:block;margin-top:7px;
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(157,194,214,.9);
+}
+
+/* ============================================================
+   EXCOMS SECTION
+   ============================================================ */
+.excoms-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  margin-top: 40px;
+}
+.excom-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  width: 100%;
+}
+.excom-card {
+  background: var(--panel);
+  border: 1px solid var(--brd);
+  border-radius: 20px;
+  padding: 30px 20px;
+  text-align: center;
+  width: 100%;
+  max-width: 280px;
+  transition: transform .4s var(--ease), border-color .4s var(--ease);
+}
+.excom-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(160,235,255,.3);
+}
+.excom-img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 20px;
+  border: 3px solid rgba(var(--wc),0.1);
+  box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5);
+  background: var(--bg-deep);
+}
+.excom-name {
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin: 0 0 6px;
+  color:var(--strong);
+}
+.excom-role {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  border-top:1px solid rgba(var(--wc),.07);
+  padding:38px clamp(16px,4vw,40px) 52px;
+  margin-top:clamp(30px,5vh,60px);
+}
+.foot-inner{
+  max-width:var(--maxw);margin:0 auto;
+  display:flex;flex-wrap:wrap;gap:20px;
+  justify-content:space-between;align-items:center;
+  font-size:.86rem;color:rgba(157,194,214,.85);
+}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{transition:color .3s var(--ease)}
+.foot-links a:hover{color:var(--strong)}
+
+/* ============================================================
+   LOGIN MODAL
+   ============================================================ */
+.modal{
+  position:fixed;inset:0;z-index:120;
+  display:grid;place-items:center;
+  padding:20px;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease);
+}
+.modal.open{opacity:1;pointer-events:auto}
+
+.modal-backdrop{
+  position:absolute;inset:0;
+  background:rgba(0,18,31,.75);
+}
+
+.modal-card{
+  position:relative;
+  width:min(420px,100%);
+  padding:clamp(26px,4vw,36px);
+  border-radius:26px;
+  background:var(--panel-soft);
+  border:1px solid rgba(var(--wc),.14);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.9);
+  transform:translate3d(0,20px,0) scale(.97);
+  transition:transform .4s var(--ease);
+}
+.modal.open .modal-card{transform:translate3d(0,0,0) scale(1)}
+
+.modal-close{
+  position:absolute;top:14px;right:14px;
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(var(--wc),.07);
+  border:1px solid rgba(var(--wc),.13);
+  color:rgba(var(--inkc),.8);
+  transition:background-color .3s var(--ease),transform .3s var(--ease);
+}
+.modal-close:hover{background:rgba(var(--wc),.15);transform:rotate(90deg)}
+
+.modal-card h3{margin:0 0 6px;font-size:1.45rem;font-weight:500;letter-spacing:-.02em}
+.modal-card .modal-sub{margin:0 0 24px;font-size:.9rem;color:rgba(var(--inkc),.6)}
+
+.field{margin-bottom:14px}
+.field label{
+  display:block;margin-bottom:7px;
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(157,194,214,.9);
+}
+.field input{
+  width:100%;
+  padding:13px 16px;
+  border-radius:14px;
+  background:var(--panel);
+  border:1px solid rgba(var(--wc),.14);
+  color:var(--strong);
+  font-family:inherit;font-size:.94rem;
+  outline:none;
+  transition:border-color .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.field input::placeholder{color:rgba(var(--inkc),.3)}
+.field input:focus{
+  border-color:rgba(140,235,255,.55);
+  background:#024260;
+  box-shadow:0 0 0 3px rgba(120,220,255,.12);
+}
+
+.modal-card .btn{width:100%;margin-top:10px}
+.modal-note{
+  margin:16px 0 0;text-align:center;
+  font-size:.78rem;color:rgba(157,194,214,.85);
+}
+.modal-note a{color:#9fe9ff;border-bottom:1px solid rgba(159,233,255,.3)}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{
+  opacity:0;
+  transform:translate3d(0,24px,0);
+  transition:opacity .6s var(--ease), transform .6s var(--ease);
+  transition-delay:var(--d,0s);
+}
+.reveal.in{opacity:1;transform:translate3d(0,0,0)}
+
+/* ============================================================
+   RESPONSIVE (Mobile & Tablet Fix)
+   ============================================================ */
+@media (max-width:960px){
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .about-grid{grid-template-columns:1fr}
+  .btn-login{margin-left:auto; padding:10px 18px;}
+  .btn-profile{margin-left:auto; padding:4px 14px 4px 4px;}
+}
+
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr);gap:26px 18px}
+  .brand-logo{width:30px;height:30px}
+}
+@media (max-width:420px){
+  .brand-text strong{letter-spacing:.14em;font-size:.82rem}
+  .btn-login{padding:8px 14px;font-size:.75rem}
+  .btn-profile{padding:3px 12px 3px 3px; gap: 7px;}
+  .btn-profile-pic{width:26px;height:26px;}
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  html{scroll-behavior:auto}
+  .reveal,.word{opacity:1 !important;transform:none !important}
+  .glow,.hero-visual{animation:none}
+}
+</style>
+<link rel="stylesheet" href="/nav-mobile.css">
+<link rel="stylesheet" href="/theme.css">
+<script src="/nav-mobile.js" defer></script>
+<script src="/nav-pill.js" defer></script>
+<script src="/liquid.js" defer></script>
+<script src="/theme.js" defer></script>
+</head>
+
+<body>
+
+<div class="page">
+
+  <div class="bg" aria-hidden="true">
+    <div class="glow"></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Pearl Gavel Club home">
+        <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Pearl Gavel Club Logo" class="brand-logo">
+        <span class="brand-text">
+          <strong>PEARL</strong>
+          <span>Gavel Club</span>
+        </span>
+      </a>
+
+      <!-- Mobile Menu Dropdown -->
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#program">Program</a>
+        <a href="#excoms">ExComs</a>
+        <a href="#stats">Community</a>
+      </nav>
+
+      <button class="btn btn-login" id="loginBtn" type="button">
+        Log in
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </button>
+
+      <!-- Logged-in profile button (hidden until we know the user is logged in) -->
+      <a href="dashboard.html" class="btn-profile" id="profileBtn" style="display:none;" aria-label="Go to my dashboard">
+        <img
+          src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png"
+          alt="Your profile"
+          class="btn-profile-pic"
+          id="profileBtnPic"
+        >
+        <span>YOU</span>
+      </a>
+
+      <!-- Menu button (styled in nav-mobile.css) -->
+      <button class="nav-toggle" id="hamburger" type="button" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="dot"></i> Gavel Club · Toastmasters Tradition</span>
+
+        <h1>
+          <span class="line">
+            <span class="word" style="--i:0">Find</span>
+            <span class="word" style="--i:1">your</span>
+            <span class="word serif" style="--i:2">voice.</span>
+          </span>
+          <span class="line">
+            <span class="word" style="--i:3">Own</span>
+            <span class="word" style="--i:4">the</span>
+            <span class="word serif" style="--i:5">room.</span>
+          </span>
+        </h1>
+
+        <p class="lead">
+          Pearl Gavel Club is a student-led public speaking and leadership community.
+          We meet to craft speeches, give honest feedback, and grow confident —
+          one speech at a time.
+        </p>
+
+        <div class="cta-row">
+          <a href="join.html" class="btn btn-primary">How to join the club</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="quote-card">
+          <span class="quote-mark">“</span>
+          <p class="quote-text">The spoken word is the most powerful tool we possess. Use it to build, to inspire, and to lead.</p>
+          <div class="quote-author">Gavel Club Mantra</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Prepared Speeches</span><span>Table Topics</span><span>Evaluations</span>
+        <span>Leadership Roles</span><span>Icebreakers</span><span>Speech Contests</span>
+        <span>Prepared Speeches</span><span>Table Topics</span><span>Evaluations</span>
+        <span>Leadership Roles</span><span>Icebreakers</span><span>Speech Contests</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section wrap" id="about">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="eyebrow"><i class="dot"></i> About us</span>
+          <h2 class="title">A club built for<br><span class="serif">brave beginners.</span></h2>
+        </div>
+
+        <div class="reveal" style="--d:.08s">
+          <p>
+            <strong>Pearl Gavel Club</strong> is a student chapter in the Toastmasters
+            tradition — a place where nervous first-timers and seasoned speakers share
+            the same stage.
+          </p>
+          <p>
+            Every meeting runs like a real programme: a Toastmaster of the Day, prepared
+            speeches, impromptu Table Topics, and constructive evaluations. You don't just
+            learn to speak. You learn to listen, lead, and lift others up.
+          </p>
+          <p>
+            No experience needed. No judgement given. Just show up, and grow.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section class="section wrap" id="program" style="padding-top:0">
+      <div class="reveal">
+        <span class="eyebrow"><i class="dot"></i> What we do</span>
+        <h2 class="title">Four ways you'll grow.</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal" style="--d:.04s">
+          <span class="num">01</span>
+          <h4>Prepared Speeches</h4>
+          <p>Craft a message, structure it, and deliver it to a room that's rooting for you.</p>
+        </article>
+        <article class="card reveal" style="--d:.1s">
+          <span class="num">02</span>
+          <h4>Table Topics</h4>
+          <p>Think on your feet. Two minutes of impromptu speaking builds real composure.</p>
+        </article>
+        <article class="card reveal" style="--d:.16s">
+          <span class="num">03</span>
+          <h4>Evaluations</h4>
+          <p>Give and receive feedback that's specific, kind, and genuinely useful.</p>
+        </article>
+        <article class="card reveal" style="--d:.22s">
+          <span class="num">04</span>
+          <h4>Leadership Roles</h4>
+          <p>Run the meeting as Toastmaster, Timer, Grammarian, or General Evaluator.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXCOMS SECTION -->
+    <section class="section wrap" id="excoms" style="padding-top:0">
+      <div class="reveal" style="text-align: center; margin-bottom: 40px;">
+        <span class="eyebrow"><i class="dot"></i> Leadership</span>
+        <h2 class="title"> Meet Our Executive Committee.</h2>
+        <p style="color:var(--muted); margin: 12px auto 0; max-width:50ch;">The dedicated team leading the Pearl Gavel Club this term.</p>
+      </div>
+
+      <div class="excoms-container reveal">
+        
+        <!-- Row 1: President -->
+        <div class="excom-row">
+          <div class="excom-card">
+            <img src="https://cdn.phototourl.com/anon/2026-11-17-4b9af167-2cbc-4f43-922b-f8394c1cd982.jpg" alt="Aysha Zarine" class="excom-img">
+            <h4 class="excom-name">Gav. Aysha Zarine</h4>
+            <div class="excom-role">President</div>
+          </div>
+        </div>
+
+        <!-- Row 2: Vice Presidents -->
+        <div class="excom-row">
+          <div class="excom-card">
+            <img src="https://cdn.phototourl.com/anon/2026-11-17-0d44286e-82c8-4269-a723-f4c4ce504565.jpg" alt="Nibushna Jotheeswar Dheeban" class="excom-img">
+            <h4 class="excom-name">Gav. Nibushna Jotheeswar Dheeban</h4>
+            <div class="excom-role">VP of Education</div>
+          </div>
+          <div class="excom-card">
+            <img src="https://cdn.phototourl.com/anon/2026-11-17-0104b83d-a525-407d-a0f3-642e950d07a6.jpg" alt="Aahil Ali Anwar" class="excom-img">
+            <h4 class="excom-name">Gav. Aahil Ali Anwar</h4>
+            <div class="excom-role">VP of Membership</div>
+          </div>
+          <div class="excom-card">
+            <img src="https://cdn.phototourl.com/anon/2026-11-17-256323de-7338-4608-a9a6-955bee23ec05.jpg" alt="Rushil Bhavsar" class="excom-img">
+            <h4 class="excom-name">Gav. Rushil Bhavsar</h4>
+            <div class="excom-role">VP of Public Relations</div>
+          </div>
+        </div>
+
+        <!-- Row 3: Other Roles -->
+        <div class="excom-row">
+          <div class="excom-card">
+            <img src="https://cdn.phototourl.com/anon/2026-11-17-ed53de37-8b53-4807-ba0b-b4f76ed38905.jpg" alt="Ritika Nair" class="excom-img">
+            <h4 class="excom-name">Gav. Ritika Nair</h4>
+            <div class="excom-role">Secretary</div>
+          </div>
+          <div class="excom-card">
+            <img src="https://cdn.phototourl.com/anon/2026-11-17-8dc6841c-fcc9-422e-8a86-86fc994c2b7a.jpg" alt="Eleanor Louisa Carasco" class="excom-img">
+            <h4 class="excom-name">Gav. Eleanor Louisa Carasco</h4>
+            <div class="excom-role">Treasurer</div>
+          </div>
+          <div class="excom-card">
+            <img src="https://cdn.phototourl.com/anon/2026-11-17-9a31c0b7-d1da-458f-ab25-7de147abb4d1.jpg" alt="Aleesha Nasrin" class="excom-img">
+            <h4 class="excom-name">Gav. Aleesha Nasrin</h4>
+            <div class="excom-role">Sergeant at Arms</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section wrap" id="stats" style="padding-top:0">
+      <div class="stats reveal">
+        <div class="stat"><b>70+</b><span>Active members</span></div>
+        <div class="stat"><b>24</b><span>Meetings a year</span></div>
+        <div class="stat"><b>120+</b><span>Speeches delivered</span></div>
+        <div class="stat"><b>100%</b><span>Supportive room</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div style="display:flex;align-items:center;gap:11px">
+        <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Pearl Gavel Club Logo" class="brand-logo" style="width:24px;height:24px;box-shadow:none;">
+        <span>© <span id="year"></span> Pearl Gavel Club</span>
+      </div>
+      <div class="foot-links">
+        <a href="#about">About</a>
+        <a href="#program">Program</a>
+        <a href="#excoms">ExComs</a>
+        <a href="mailto:hello@pearlgavelclub.org">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close aria-label="Close login">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <h3 id="loginTitle">Welcome back</h3>
+    <p class="modal-sub">Log in with your admission number.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="admission">Admission number</label>
+        <input id="admission" name="admission" type="text" placeholder="e.g. P1234" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary" type="submit">Log in</button>
+    </form>
+
+    <p class="modal-note">
+      New member?
+      <a href="mailto:hello@pearlgavelclub.org?subject=Joining%20Pearl%20Gavel%20Club">Ask about joining</a>
+    </p>
+  </div>
+</div>
+
+<script type="module">
+  // 1. Import Firebase functions
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  // 2. Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyDduauqRyaR-G2QZYok3YZRypC_8VHUffk",
+    authDomain: "pearlgavelclub.firebaseapp.com",
+    projectId: "pearlgavelclub",
+    storageBucket: "pearlgavelclub.firebasestorage.app",
+    messagingSenderId: "1004163489261",
+    appId: "1:1004163489261:web:1980c6c44a24f693e65be4",
+    measurementId: "G-6ZRKC8TWSP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // ==========================================
+  // LOGGED-IN STATE — swap Log in button
+  // ==========================================
+  onAuthStateChanged(auth, async (user) => {
+    const loginBtn = document.getElementById('loginBtn');
+    const profileBtn = document.getElementById('profileBtn');
+
+    if (user) {
+      // Show profile button, hide login button
+      loginBtn.style.display = 'none';
+      profileBtn.style.display = 'inline-flex';
+
+      // Fetch this user's gaveliers doc for the profile picture
+      const admission = user.email.split('@')[0].toUpperCase();
+      try {
+        const snap = await getDocs(collection(db, "gaveliers"));
+        snap.forEach(docSnap => {
+          const data = docSnap.data();
+          if (data.admissionNo && data.admissionNo.toUpperCase() === admission) {
+            if (data.imageUrl && data.imageUrl.trim() !== "") {
+              document.getElementById('profileBtnPic').src = data.imageUrl;
+            }
+          }
+        });
+      } catch (err) {
+        console.error("Could not fetch profile picture:", err);
+        // Fallback logo is already set
+      }
+    } else {
+      loginBtn.style.display = 'inline-flex';
+      profileBtn.style.display = 'none';
+    }
+  });
+
+  // Mobile menu is handled by /nav-mobile.js
+
+  // ==========================================
+  // LOGIN LOGIC
+  // ==========================================
+  const modal = document.getElementById('loginModal');
+  const loginForm = document.getElementById('loginForm');
+  const admissionInput = document.getElementById('admission');
+  let lastFocused = null;
+
+  // Allow typing P, p, and numbers. Auto-capitalize P.
+  admissionInput.addEventListener('input', () => {
+    let val = admissionInput.value.toUpperCase();
+    // Remove anything that is not a number or the letter P
+    val = val.replace(/[^P0-9]/g, '');
+    // Prevent multiple P's at the start
+    if (val.length > 0) {
+      val = val.charAt(0) === 'P' ? 'P' + val.slice(1).replace(/P/g, '') : val.replace(/P/g, '');
+    }
+    admissionInput.value = val;
+  });
+
+  function openModal() {
+    lastFocused = document.activeElement;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => admissionInput.focus(), 220);
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
+
+  document.getElementById('loginBtn').addEventListener('click', openModal);
+  modal.querySelectorAll('[data-close]').forEach((el) => {
+    el.addEventListener('click', () => closeModal());
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const digits = admissionInput.value.replace(/\D/g, ''); 
+    
+    if (!digits) {
+      alert("Please enter a valid admission number.");
+      return;
+    }
+
+    const fakeEmail = `P${digits}@pearlgavelclub.com`; 
+    const password = document.getElementById('password').value;
+
+    const btn = loginForm.querySelector('button[type="submit"]');
+    const original = btn.textContent;
+    btn.textContent = 'Logging in…';
+    btn.style.opacity = '.75';
+
+    try {
+      await signInWithEmailAndPassword(auth, fakeEmail, password);
+      
+      closeModal();
+      window.location.href = 'dashboard.html'; 
+      
+    } catch (err) {
+      console.error(err);
+      if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
+        alert("Invalid admission number or password.");
+      } else {
+        alert("Login failed: " + err.message);
+      }
+    } finally {
+      btn.textContent = original;
+      btn.style.opacity = '';
+    }
+  });
+
+  // ==========================================
+  // SCROLL ANIMATIONS & NAV
+  // ==========================================
+  const nav = document.getElementById('nav');
+  let navTicking = false;
+  function updateNav(){
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+    navTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!navTicking){
+      navTicking = true;
+      requestAnimationFrame(updateNav);
+    }
+  }, { passive: true });
+  updateNav();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
