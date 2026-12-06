@@ -1,0 +1,61 @@
+/* ============================================================
+   CARD MORPH — the "card grows into place" animation from lusion.co
+   (the Bold Ideas / Play Reel card). Driven by /card-morph.js.
+
+   While a card is animating, card-morph.js feeds its transform in through
+   the --pgc-tf custom property so it can win against every theme rule
+   that sets a modal's transform / transition (theme.css, dashboard.html…).
+   ============================================================ */
+
+:root {
+  /* the colour a card is "tinted" with at the start of the morph; it fades out into the real card */
+  --pgc-tint: color-mix(in srgb, var(--accent, #7fe0f5) 42%, var(--bg-deep, #012a41));
+}
+
+/* ---- modal cards: no stock pop-in, the engine owns the transform ---- */
+html .modal .modal-card,
+html .modal.open .modal-card,
+html .modal:not(.open) .modal-card,
+html .modal .attendance-card,
+html .modal.open .attendance-card,
+html .modal:not(.open) .attendance-card,
+html .modal .image-viewer-card,
+html .modal.open .image-viewer-card,
+html .modal:not(.open) .image-viewer-card {
+  transform: var(--pgc-tf, none) !important;
+}
+
+/* open: the card is there immediately, the morph (clip + tint) does the revealing */
+html .modal.open .modal-card,
+html .modal.open .attendance-card {
+  opacity: 1 !important;
+  transition: none !important;
+}
+/* close: the card stays visible while it folds back into the thing you clicked, then is gone */
+html .modal:not(.open) .modal-card,
+html .modal:not(.open) .attendance-card {
+  opacity: 0;
+  transition: opacity .12s linear .56s !important;
+}
+html .modal.open .image-viewer-card,
+html .modal:not(.open) .image-viewer-card { transition: none !important; }
+
+/* the scrim fades out a touch later so the card is still visible while it shrinks back */
+html .modal { transition: opacity .52s ease .08s !important; }
+html .modal.open { transition: opacity .3s ease 0s !important; }
+
+/* ---- tint veil (a child div card-morph.js adds for the duration of the animation) ---- */
+.pgc-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--pgc-tint);
+  mix-blend-mode: lighten;      /* like the shader: max(tint, content) - the content "develops" out of the colour */
+  will-change: opacity;
+}
+html[data-theme=light] .pgc-tint { mix-blend-mode: normal; }
+
+.pgc-morphing { will-change: transform, clip-path; }
+.pgc-ghost { pointer-events: none !important; }
