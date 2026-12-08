@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Member Portal — Pearl Gavel Club</title>
+<script>try{var d=document.documentElement,s=localStorage,th=s.getItem('pgc-theme')||'dark';d.dataset.theme=th;var z=s.getItem('pgc-size');if(z&&z!=='md')d.dataset.size=z;if(s.getItem('pgc-motion')==='reduced')d.dataset.motion='reduced';if(s.getItem('pgc-streak')==='off')d.dataset.streak='off';if(th==='light'){d.style.setProperty('--bg','#eaf3fe')}else if(th==='glass'){var g=JSON.parse(s.getItem('pgc-lg')||'{}')||{},lb=g.preset==='lightblue',tr=Math.min(100,Math.max(0,g.transparency==null?100:+g.transparency)),ta=Math.min(100,Math.max(0,g.tintAmt==null?22:+g.tintAmt))/100,cl=tr/100,so=1-cl,fr=Math.round(Math.pow(so,1.45)*280)/10,dp=lb?[26,92,160]:[2,28,78],st=d.style;d.dataset.glassTone=lb?'light':'dark';st.setProperty('--bg',lb?'#0f6aa8':'#012b46');st.setProperty('--lg-tint',lb?'111,191,255':'31,95,174');st.setProperty('--lg-deep',dp.map(function(v){return Math.round(v*(.25+.75*ta))}).join(','));st.setProperty('--lg-body','240,248,255');st.setProperty('--lg-tint-a',(ta*(.14+so*.24)).toFixed(3));st.setProperty('--lg-tint-k',ta.toFixed(3));st.setProperty('--lg-body-a',(.01+so*.07).toFixed(3));st.setProperty('--lg-nav-a',(.04+so*.10).toFixed(3));st.setProperty('--lg-blur',fr+'px');st.setProperty('--lg-blur-nav',Math.round((fr*1.1+5.5)*10)/10+'px');st.setProperty('--lg-sat',(1.48+so*.37).toFixed(2));st.setProperty('--lg-bri',(1.01+so*.05).toFixed(2));st.setProperty('--lg-edge',(.08+cl*.12).toFixed(3));st.setProperty('--lg-milk',(Math.pow(so,1.2)*.19).toFixed(3));st.setProperty('--lg-rim',(.64+so*.30).toFixed(3));st.setProperty('--lg-glow',g.glow===false||g.glow==='false'||g.glow===0?'0':'1')}}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script src="/loader.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS & BASE
+   ============================================================ */
+:root{
+  --bg:#014165;
+  --panel:#023a56;
+  --panel-deep:#012e45;
+  --panel-soft:#03455f;
+  --ink:#eaf6fb;
+  --muted:#9cc3d7;
+  --brd:rgba(255,255,255,.09);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-smooth:cubic-bezier(.4,0,.2,1);
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);
+  --maxw:1180px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; background-color:var(--bg);}
+body{
+  margin:0;
+  background-color:var(--bg);
+  color:var(--ink);
+  font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:300;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+/* ============================================================
+   PAGE WRAPPER & BACKGROUND
+   ============================================================ */
+.page { position: relative; overflow: hidden; min-height: 100vh; }
+
+.bg{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(900px 640px at 8% -12%, #06658f 0%, rgba(6,101,143,0) 62%),
+    radial-gradient(780px 620px at 97% -2%, #01787e 0%, rgba(1,120,126,0) 58%),
+    radial-gradient(1100px 820px at 50% 118%, var(--bg-deep) 0%, rgba(1,42,65,0) 66%);
+}
+
+.glow{
+  position:absolute; width:90vw; height:90vw; max-width:900px; max-height:900px;
+  left:-20vw; top:-20vw;
+  background:radial-gradient(circle at center, rgba(40,175,230,.35), rgba(40,175,230,0) 62%);
+  animation:drift 34s ease-in-out infinite alternate;
+}
+
+@keyframes drift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(12vw,9vh,0)}
+}
+
+header, main, footer { position: relative; z-index: 1; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  padding:16px clamp(14px,4vw,40px);
+  animation:navIn .8s var(--ease-out-expo) both .1s;
+}
+@keyframes navIn{
+  from{opacity:0;transform:translate3d(0,-20px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+.nav-inner{
+  position:relative; max-width:var(--maxw); margin:0 auto;
+  display:flex; align-items:center; gap:clamp(14px,3vw,34px);
+  padding:9px 10px 9px 18px; border-radius:100px;
+  background:var(--panel-deep); border:1px solid rgba(var(--wc),.07);
+  box-shadow: 0 14px 40px rgba(0,10,20,.6);
+}
+
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-logo {
+  width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(140,225,255,.3);
+  transition: transform .5s var(--ease-out-expo);
+}
+.brand:hover .brand-logo { transform: scale(1.08) rotate(-4deg); }
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text strong{font-size:.92rem;font-weight:600;letter-spacing:.22em}
+.brand-text span{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:400;}
+
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);margin-left:auto}
+.nav-links a{
+  font-size:.87rem;letter-spacing:.03em;color:rgba(var(--inkc),.75);
+  position:relative;padding:6px 0;
+  transition:color .3s var(--ease-smooth);
+  cursor: pointer;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;
+  background:linear-gradient(90deg,var(--accent),#8ef0d8);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .4s var(--ease-smooth);
+}
+.nav-links a:hover::after{
+  transform:scaleX(1);transform-origin:left;
+}
+.nav-links a:hover, .nav-links a.active { color:var(--strong); }
+.nav-links a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-actions { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
+
+/* ============================================================
+   BUTTONS & FORMS
+   ============================================================ */
+.btn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:11px 22px; border-radius:100px; font-size:.87rem; font-weight:600;
+  cursor:pointer; overflow:hidden; white-space:nowrap;
+  transition:
+    transform .4s var(--ease-out-expo),
+    box-shadow .4s var(--ease-smooth),
+    background-color .3s var(--ease-smooth),
+    color .3s var(--ease-smooth);
+}
+.btn:hover{transform:translate3d(0,-2px,0)}
+.btn:active{transform:translate3d(0,0,0) scale(.97);transition-duration:.15s}
+
+.btn-nav{
+  background:rgba(var(--wc),.1);
+  border:1px solid rgba(var(--wc),.2);
+  color:var(--strong);
+  padding: 8px 16px;
+  font-size: 0.8rem;
+}
+.btn-nav:hover{background:rgba(var(--wc),.2);box-shadow:0 6px 16px -8px rgba(0,0,0,.4);}
+
+.btn-schedule {
+  background: linear-gradient(180deg, #ffffff 0%, #ddf1fa 100%);
+  color: var(--on-accent);
+  padding: 14px 24px;
+  width: 100%;
+  margin-top: 10px;
+}
+.btn-schedule:hover { box-shadow: 0 10px 24px -10px rgba(120,220,255,.7); }
+
+.btn-cancel {
+  background: rgba(255, 100, 100, 0.15);
+  border: 1px solid rgba(255, 100, 100, 0.3);
+  color: #ff8a8a;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+}
+.btn-cancel:hover { background: rgba(255, 100, 100, 0.25); }
+
+.btn-edit {
+  background: rgba(120, 220, 255, 0.15);
+  border: 1px solid rgba(120, 220, 255, 0.4);
+  color: var(--accent);
+  padding: 8px 16px;
+  font-size: 0.8rem;
+}
+.btn-edit:hover { background: rgba(120, 220, 255, 0.25); }
+
+.btn-attendance {
+  background: rgba(127, 232, 207, 0.15);
+  border: 1px solid rgba(127, 232, 207, 0.4);
+  color: var(--accent2);
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  margin-right: 8px;
+}
+.btn-attendance:hover { background: rgba(127, 232, 207, 0.25); }
+
+/* Action Cards (Schedule, Support, Manage) */
+.action-card {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  cursor: pointer; border: 2px dashed rgba(var(--wc),0.15) !important;
+  background: rgba(var(--wc),0.02) !important; transition: all .4s var(--ease-out-expo);
+}
+.action-card:hover { transform: translateY(-3px); }
+.action-icon {
+  width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center; margin-bottom: 16px;
+  transition: transform .4s var(--ease-out-expo);
+}
+.action-card:hover .action-icon { transform: scale(1.1) rotate(5deg); }
+
+.schedule-card:hover { border-color: rgba(127, 232, 207, 0.6) !important; background: rgba(127, 232, 207, 0.05) !important; box-shadow: 0 16px 40px -20px rgba(127, 232, 207, 0.4); transform: translateY(-3px); }
+.schedule-card .action-icon { background: rgba(127, 232, 207, 0.1); color: var(--accent2); }
+
+.support-card:hover { border-color: rgba(255, 150, 150, 0.6) !important; background: rgba(255, 150, 150, 0.05) !important; box-shadow: 0 16px 40px -20px rgba(255, 150, 150, 0.4); transform: translateY(-3px); }
+.support-card .action-icon { background: rgba(255, 150, 150, 0.1); color: #ff9a9a; }
+
+.manage-card:hover { border-color: rgba(120, 220, 255, 0.6) !important; background: rgba(120, 220, 255, 0.05) !important; box-shadow: 0 16px 40px -20px rgba(120, 220, 255, 0.4); transform: translateY(-3px); }
+.manage-card .action-icon { background: rgba(120, 220, 255, 0.1); color: var(--accent); }
+
+.media-card-action:hover { border-color: rgba(255, 200, 100, 0.6) !important; background: rgba(255, 200, 100, 0.05) !important; box-shadow: 0 16px 40px -20px rgba(255, 200, 100, 0.4); transform: translateY(-3px); }
+.media-card-action .action-icon { background: rgba(255, 200, 100, 0.1); color: #ffc864; }
+
+/* Admin Form */
+.admin-form {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px; margin-top: 24px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full-width { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--muted);
+}
+
+/* Dynamic Image Inputs */
+.image-input-group {
+  display: flex; gap: 8px; margin-bottom: 8px;
+  animation: slideDown 0.3s var(--ease-out-expo) both;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.image-input-group input {
+  flex: 1; padding: 10px 14px; border-radius: 8px; background: var(--panel);
+  border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none;
+  font-size: 0.85rem; transition: border-color 0.3s;
+}
+.image-input-group input:focus { border-color: rgba(140,235,255,.55); }
+.remove-img-btn {
+  background: rgba(255,100,100,0.15); color: #ff8a8a; border: 1px solid rgba(255,100,100,0.3);
+  border-radius: 8px; padding: 0 12px; cursor: pointer; transition: all 0.2s;
+}
+.remove-img-btn:hover { background: rgba(255,100,100,0.25); }
+.add-btn {
+  background: rgba(var(--wc),.08); color:var(--strong); border: 1px dashed rgba(var(--wc),.2);
+  border-radius: 8px; padding: 8px 16px; font-size: 0.8rem; font-weight: 500;
+  cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 6px;
+}
+.add-btn:hover { background: rgba(var(--wc),.15); border-color: rgba(var(--wc),.4); }
+
+/* Image Galleries */
+.image-gallery {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px; margin-top: 8px;
+}
+.image-gallery img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px;
+  border: 1px solid rgba(var(--wc),0.1); cursor: pointer;
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s;
+}
+.image-gallery img:hover {
+  transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Rich Text Editor Styles */
+.rich-editor-container {
+  border-radius: 12px; background: var(--panel);
+  border: 1px solid rgba(var(--wc),.14); overflow: hidden;
+  transition: border-color .3s var(--ease-smooth), box-shadow .3s var(--ease-smooth);
+}
+.rich-editor-container:focus-within {
+  border-color: rgba(140,235,255,.55);
+  box-shadow: 0 0 0 3px rgba(120,220,255,.1);
+}
+.rich-toolbar {
+  display: flex; gap: 4px; padding: 8px;
+  background: rgba(var(--wellc), 0.2); border-bottom: 1px solid rgba(var(--wc),.1);
+}
+.rich-toolbar button {
+  padding: 4px 8px; border-radius: 6px; color: var(--muted);
+  transition: background .2s, color .2s; font-size: 0.85rem;
+}
+.rich-toolbar button:hover { background: rgba(var(--wc),.1); color:var(--strong); }
+.rich-toolbar select {
+  background: transparent; color: var(--muted);
+  border: none; outline: none; font-size: 0.85rem; cursor: pointer; padding: 4px;
+}
+.rich-toolbar select option { background: var(--panel); color:var(--strong); }
+.rich-input {
+  padding: 14px 16px; min-height: 42px; color:var(--strong); font-size: 0.95rem;
+  outline: none; overflow-y: auto; max-height: 200px;
+}
+.rich-input:empty:before {
+  content: attr(data-placeholder); color: rgba(var(--inkc),.3); pointer-events: none;
+}
+.rich-input.single-line {
+  white-space: nowrap; overflow-x: auto; overflow-y: hidden; min-height: auto;
+}
+
+/* ============================================================
+   LAYOUT & HEADERS
+   ============================================================ */
+.wrap{ max-width:var(--maxw); margin:0 auto; padding-inline:clamp(16px,4vw,40px); }
+
+.dashboard-header {
+  padding-top: clamp(140px, 20vh, 200px);
+  padding-bottom: clamp(40px, 6vh, 60px);
+  display: flex; justify-content: space-between; align-items: center; gap: 40px;
+}
+
+.header-text { flex: 1; max-width: 700px; min-width: 0; }
+
+.header-text h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1; font-weight: 400;
+  letter-spacing: -.03em; margin: 0 0 16px;
+}
+.serif {
+  font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+  background: linear-gradient(115deg, #ffffff 0%, #a9e9ff 45%, #8df0d6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-right: .04em; white-space: nowrap;
+}
+
+.header-text p { color: rgba(var(--inkc),.7); font-size: clamp(1rem, 1.2vw, 1.15rem); margin: 0; }
+
+.header-profile { flex-shrink: 0; animation: cardIn .9s var(--ease-out-expo) both .2s; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translate3d(0, 30px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.profile-pic {
+  width: clamp(140px, 20vw, 200px); height: clamp(140px, 20vw, 200px);
+  border-radius: 50%; object-fit: cover; border: 4px solid var(--panel);
+  box-shadow: 0 20px 40px -15px rgba(0,0,0,0.6), 0 0 20px rgba(140,225,255,.2);
+  background: var(--bg-deep);
+  transition: transform .5s var(--ease-out-expo), box-shadow .5s var(--ease-smooth);
+}
+.profile-pic:hover {
+  transform: scale(1.03);
+  box-shadow: 0 24px 46px -15px rgba(0,0,0,0.65), 0 0 26px rgba(140,225,255,.32);
+}
+
+/* ============================================================
+   DASHBOARD GRID & CARDS
+   ============================================================ */
+.dashboard-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px; margin-top: 20px; padding-bottom: 60px;
+}
+.dash-card {
+  background: var(--panel); border: 1px solid var(--brd); border-radius: 24px;
+  padding: 32px;
+  transition: transform .5s var(--ease-out-expo), border-color .4s var(--ease-smooth), box-shadow .4s var(--ease-smooth);
+  animation: dashFadeIn .7s var(--ease-out-expo) both;
+}
+@keyframes dashFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.dash-card:hover { border-color: rgba(160,235,255,.3); box-shadow: 0 14px 40px -20px rgba(0,0,0,.55); }
+.dash-card h3 {
+  font-size: 1.3rem; font-weight: 500; color:var(--strong); margin: 0 0 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.dash-card h3 svg { color: var(--accent); width: 22px; height: 22px; }
+.dash-card p { margin: 0; color: rgba(var(--inkc),.65); font-size: 0.95rem; }
+
+/* Streak Card Specific */
+.streak-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; cursor: pointer;
+  transition: transform .5s var(--ease-out-expo), border-color .4s var(--ease-smooth), box-shadow .4s var(--ease-smooth);
+}
+.streak-card:hover {
+  border-color: rgba(160,235,255,.4);
+  box-shadow: 0 16px 44px -18px rgba(127,232,207,.4);
+  transform: translate3d(0,-3px,0);
+}
+.streak-number {
+  font-size: 4rem; font-weight: 600; color: var(--accent); line-height: 1;
+  margin-bottom: 8px; text-shadow: 0 0 20px rgba(127,224,245,.4);
+  transition: text-shadow .4s var(--ease-smooth);
+}
+.streak-card:hover .streak-number { text-shadow: 0 0 26px rgba(127,224,245,.6); }
+.freeze-badge {
+  background: rgba(var(--wc),0.05); border: 1px solid rgba(var(--wc),0.1);
+  border-radius: 50px; padding: 8px 18px; display: inline-flex;
+  align-items: center; gap: 8px; margin-top: 16px;
+  transition: background-color .3s var(--ease-smooth), border-color .3s var(--ease-smooth);
+}
+.freeze-badge span:first-child { font-size: 1.2rem; }
+.freeze-badge span:nth-child(2) { font-weight: 600; color:var(--strong); font-size: 1.1rem; }
+.freeze-badge span:last-child { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* Meeting Cards */
+.meeting-item {
+  background: rgba(var(--wc),.03); border: 1px solid rgba(var(--wc),.08);
+  border-radius: 16px; margin-bottom: 16px; overflow: hidden; cursor: pointer;
+  transition: transform .4s var(--ease-out-expo), border-color .3s var(--ease-smooth), background-color .3s var(--ease-smooth), box-shadow .4s var(--ease-smooth);
+}
+.meeting-item:hover {
+  transform: translate3d(0,-3px,0); border-color: rgba(160,235,255,.4);
+  background: rgba(var(--wc),.05); box-shadow: 0 14px 32px -18px rgba(0,0,0,.4);
+}
+.meeting-header {
+  padding: 20px; display: flex; justify-content: space-between;
+  align-items: center; border-bottom: 1px solid rgba(var(--wc),.05);
+}
+.meeting-title h4 { margin: 0 0 4px; font-size: 1.2rem; color:var(--strong); }
+.meeting-title p { margin: 0; font-size: 0.85rem; color: var(--accent); }
+.meeting-details { padding: 20px; background: rgba(var(--wellc), .1); }
+.meeting-info-block { margin-bottom: 16px; }
+.meeting-info-block:last-child { margin-bottom: 0; }
+.meeting-info-label {
+  display: block; font-size: 0.8rem; font-weight: 600; color:var(--strong);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+}
+.meeting-info-text { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+.meeting-info-text p { margin: 0 0 8px 0; }
+.meeting-info-text p:last-child { margin-bottom: 0; }
+.rsvp-hint {
+  font-size: 0.75rem; color: var(--accent2); margin-top: 16px; font-weight: 500;
+  display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: 0.1em;
+}
+
+/* Media Feed */
+.media-feed {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 24px; max-width: 600px; margin: 0 auto; padding-bottom: 60px;
+}
+.media-card {
+  width: 100%; background: var(--panel); border: 1px solid var(--brd);
+  border-radius: 16px; overflow: hidden;
+  animation: dashFadeIn 0.5s var(--ease-out-expo) both;
+}
+.media-card-header {
+  padding: 16px; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(var(--wc),0.05);
+}
+.media-author strong { color:var(--strong); font-size: 1rem; display: block; }
+.media-author span { color: var(--muted); font-size: 0.75rem; }
+.media-body { padding: 16px; }
+.media-body h4 { margin: 0 0 8px; font-size: 1.15rem; color:var(--strong); }
+.media-body p { margin: 0 0 16px; font-size: 0.95rem; color: rgba(var(--inkc),0.8); }
+.media-content img, .media-content video, .media-content iframe {
+  width: 100%; max-height: 500px; border-radius: 12px;
+  background: #000; display: block; object-fit: contain;
+}
+.media-actions {
+  display: flex; gap: 20px; padding: 16px; border-top: 1px solid rgba(var(--wc),0.05);
+}
+.media-action-btn {
+  display: flex; align-items: center; gap: 8px; font-size: 0.9rem;
+  color: var(--muted); cursor: pointer; transition: color 0.2s;
+}
+.media-action-btn:hover { color:var(--strong); }
+.media-action-btn svg { width: 20px; height: 20px; }
+.media-action-btn.liked { color: #ff6b6b; }
+.media-action-btn.liked svg { fill: currentColor; }
+
+/* Comment Modal List */
+.comment-list { max-height: 300px; overflow-y: auto; padding-right: 4px; margin-bottom: 16px; text-align: left; }
+.comment-list::-webkit-scrollbar { width: 6px; }
+.comment-list::-webkit-scrollbar-thumb { background: rgba(var(--wc),.2); border-radius: 6px; }
+.comment-item { padding: 10px 12px; background: rgba(var(--wc),0.03); border-radius: 8px; margin-bottom: 8px; }
+.comment-item strong { color: var(--accent2); font-size: 0.85rem; display: block; margin-bottom: 4px; }
+.comment-item p { margin: 0; font-size: 0.9rem; color:var(--strong); }
+
+/* ============================================================
+   MODALS (General)
+   ============================================================ */
+.modal {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity .4s var(--ease-smooth);
+}
+.modal.open { opacity: 1; pointer-events: auto; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,18,31,.85); backdrop-filter: blur(5px); }
+
+.modal-card {
+  position: relative; width: min(440px, 100%); background: var(--panel-soft);
+  border: 1px solid rgba(var(--wc),.14); border-radius: 24px; padding: 32px;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.9);
+  text-align: center;
+}
+
+/* Meeting Form Modal Specific */
+.meeting-form-modal {
+  width: min(800px, 95vw); max-height: 90vh; overflow-y: auto; text-align: left; padding: 40px;
+}
+.meeting-form-modal::-webkit-scrollbar { width: 8px; }
+.meeting-form-modal::-webkit-scrollbar-track { background: transparent; }
+.meeting-form-modal::-webkit-scrollbar-thumb { background: rgba(var(--wc),.2); border-radius: 8px; }
+
+/* Manage Meetings Modal Specific */
+.manage-modal-card {
+  width: min(800px, 95vw); max-height: 85vh; overflow-y: auto; text-align: left; padding: 32px;
+}
+.manage-modal-card::-webkit-scrollbar { width: 8px; }
+.manage-modal-card::-webkit-scrollbar-track { background: transparent; }
+.manage-modal-card::-webkit-scrollbar-thumb { background: rgba(var(--wc),.2); border-radius: 8px; }
+
+/* Image Viewer Specific */
+.image-viewer-modal .modal-backdrop { background: rgba(0,0,0,0.95); }
+.image-viewer-card {
+  position: relative;
+  max-width: 95vw; max-height: 95vh;
+  display: flex; justify-content: center; align-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+.image-viewer-card img {
+  max-width: 100%; max-height: 90vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 0 60px rgba(0,0,0,0.8);
+  border: 2px solid rgba(var(--wc),0.1);
+  pointer-events: auto;
+}
+.image-viewer-card .modal-close {
+  top: -40px; right: 0;
+  background: rgba(var(--wc),0.1);
+  width: 40px; height: 40px;
+}
+
+.modal-close {
+  position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(var(--wc),.05); border: 1px solid rgba(var(--wc),.1);
+  color: var(--muted); display: grid; place-items: center; cursor: pointer;
+  transition: background-color .3s var(--ease-smooth), color .3s var(--ease-smooth), transform .45s var(--ease-out-expo);
+  z-index: 10;
+}
+.modal-close:hover { background: rgba(var(--wc),.15); color:var(--strong); transform: rotate(90deg); }
+
+/* ============================================================
+   SUPPORT MODAL SPECIFIC
+   ============================================================ */
+.support-modal .modal-card {
+  width: min(600px, 95vw); height: 650px; max-height: 90vh;
+  padding: 24px; text-align: left; display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.support-views { flex: 1; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; }
+.support-views::-webkit-scrollbar { width: 6px; }
+.support-views::-webkit-scrollbar-track { background: transparent; }
+.support-views::-webkit-scrollbar-thumb { background: rgba(var(--wc),.15); border-radius: 6px; }
+
+.support-view { transition: opacity 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth); display: flex; flex-direction: column; height: 100%; }
+.support-view.hidden { display: none; }
+.support-view.fade-in { animation: streakViewIn 0.4s var(--ease-out-expo) both; }
+
+.support-header { text-align: center; margin-bottom: 20px; flex-shrink: 0; }
+.support-header h2 { font-size: 1.35rem; font-weight: 500; color:var(--strong); margin: 0 0 4px; }
+.support-header p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+/* Tabs for Support Modal */
+.support-tabs {
+  display: flex; gap: 10px; margin-bottom: 16px; justify-content: center; flex-shrink: 0;
+}
+.support-tab {
+  padding: 8px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: 500;
+  color: var(--muted); background: rgba(var(--wc),.05); border: 1px solid transparent;
+  cursor: pointer; transition: all .3s var(--ease-smooth);
+}
+.support-tab:hover { background: rgba(var(--wc),.1); }
+.support-tab.active { background: rgba(127,232,207,.15); color: var(--accent2); border-color: rgba(127,232,207,.4); }
+
+#ticketList { flex: 1; overflow-y: auto; padding-right: 4px; }
+#ticketList::-webkit-scrollbar { width: 4px; }
+#ticketList::-webkit-scrollbar-thumb { background: rgba(var(--wc),.15); border-radius: 4px; }
+
+/* Ticket List */
+.ticket-item {
+  background: rgba(var(--wc),.03); border: 1px solid rgba(var(--wc),.08);
+  border-radius: 12px; padding: 16px; margin-bottom: 12px; cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.ticket-item:hover { background: rgba(var(--wc),.06); border-color: rgba(160,235,255,.3); }
+.ticket-item h4 { margin: 0 0 4px; font-size: 1rem; color:var(--strong); }
+.ticket-item p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.ticket-status {
+  display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: 0.65rem;
+  text-transform: uppercase; letter-spacing: 0.1em; margin-top: 8px;
+}
+.ticket-status.open { background: rgba(127,232,207,.15); color: var(--accent2); }
+.ticket-status.closed { background: rgba(var(--wc),.05); color: var(--muted); }
+
+/* Chat View */
+.chat-container {
+  flex: 1; overflow-y: auto; background: rgba(var(--wellc), .2);
+  border-radius: 16px; padding: 16px; margin-bottom: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.chat-container::-webkit-scrollbar { width: 6px; }
+.chat-container::-webkit-scrollbar-track { background: transparent; }
+.chat-container::-webkit-scrollbar-thumb { background: rgba(var(--wc),.15); border-radius: 6px; }
+
+.chat-bubble {
+  max-width: 80%; padding: 12px 16px; border-radius: 16px; font-size: 0.9rem;
+  line-height: 1.5; animation: bubbleIn 0.3s var(--ease-out-expo) both;
+}
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.chat-bubble.mine {
+  align-self: flex-end; background: var(--accent2); color: var(--on-accent);
+  border-bottom-right-radius: 4px;
+}
+.chat-bubble.theirs {
+  align-self: flex-start; background: var(--panel-soft); color:var(--strong);
+  border-bottom-left-radius: 4px;
+}
+.chat-bubble .chat-name {
+  display: block; font-size: 0.7rem; margin-bottom: 4px; opacity: 0.7;
+}
+
+/* Chat Input Row */
+.chat-input-row { display: flex; gap: 10px; flex-shrink: 0; }
+.chat-input-row input {
+  flex: 1; padding: 14px; border-radius: 100px; background: var(--panel);
+  border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none;
+  transition: border-color .3s;
+}
+.chat-input-row input:focus { border-color: rgba(140,235,255,.55); }
+.chat-send-btn {
+  width: 48px; height: 48px; border-radius: 50%; background: var(--accent2);
+  color: var(--on-accent); display: grid; place-items: center; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.chat-send-btn:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(127,232,207,.4); }
+.chat-send-btn:active { transform: scale(0.95); }
+
+/* Close Request Button */
+.close-ticket-btn {
+  background: rgba(255, 100, 100, 0.15); border: 1px solid rgba(255, 100, 100, 0.4);
+  color: #ff8a8a; padding: 6px 12px; border-radius: 100px; font-size: 0.75rem;
+  font-weight: 600; cursor: pointer; transition: all .3s;
+  margin-left: auto; display: none;
+}
+.close-ticket-btn:hover { background: rgba(255, 100, 100, 0.25); }
+.chat-header-row { display: flex; align-items: center; margin-bottom: 16px; }
+
+/* Red Flash Effect */
+#redFlash {
+  position: fixed; inset: 0; background: rgba(255, 0, 0, 0.4);
+  z-index: 9999; pointer-events: none; opacity: 0;
+}
+#redFlash.active {
+  animation: flashRed 1s ease-out forwards;
+}
+@keyframes flashRed {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ============================================================
+   RSVP MODAL SPECIFIC
+   ============================================================ */
+.rsvp-step h2 { font-size: 1.6rem; font-weight: 500; color:var(--strong); margin: 0 0 10px; }
+.rsvp-step p { color: var(--muted); margin: 0 0 24px; font-size: 0.95rem; }
+.rsvp-info-box { background: rgba(var(--wellc), .2); border-radius: 12px; padding: 16px; margin-bottom: 24px; text-align: left; }
+.rsvp-info-box p { margin: 0 0 8px; color:var(--strong); font-size: 1rem; font-weight: 500;}
+.rsvp-info-box p:last-child { margin: 0; color: var(--accent); font-size: 0.9rem; }
+
+.rsvp-actions { display: flex; gap: 12px; }
+.rsvp-actions .btn { flex: 1; padding: 14px; font-size: 1rem; }
+.btn-present { background: var(--accent2); color: var(--on-accent); }
+.btn-present:hover { background: #a7f0df; }
+.btn-absent { background: rgba(255,100,100,0.15); color: #ff8a8a; border: 1px solid rgba(255,100,100,0.3); }
+.btn-absent:hover { background: rgba(255,100,100,0.25); }
+
+.food-options { display: flex; gap: 12px; margin-bottom: 16px; }
+.food-label { flex: 1; cursor: pointer; }
+.food-label input { display: none; }
+.food-label span {
+  display: block; padding: 14px; border-radius: 12px; background: var(--panel);
+  border: 1px solid rgba(var(--wc),.14); color: var(--muted); font-weight: 500;
+  transition: background-color .3s, border-color .3s, color .3s, transform .3s;
+}
+.food-label:hover span { transform: translateY(-1px); border-color: rgba(var(--wc),.25); }
+.food-label input:checked + span { background: rgba(127,232,207,0.15); border-color: var(--accent2); color:var(--strong); }
+#rsvpAdditional {
+  width: 100%; padding: 14px; border-radius: 12px; background: var(--panel);
+  border: 1px solid rgba(var(--wc),.14); color:var(--strong); margin-bottom: 24px; outline: none;
+}
+#rsvpAdditional:focus { border-color: rgba(140,235,255,.55); box-shadow: 0 0 0 3px rgba(120,220,255,.1); }
+
+.checkmark {
+  width: 80px; height: 80px; border-radius: 50%; display: block; stroke-width: 4;
+  stroke: var(--accent2); stroke-miterlimit: 10; margin: 0 auto 24px;
+  box-shadow: 0 0 20px rgba(127,232,207,.3);
+}
+.checkmark__circle {
+  stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 4; stroke-miterlimit: 10;
+  stroke: var(--accent2); fill: none; animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+.checkmark__check {
+  transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+@keyframes stroke { 100% { stroke-dashoffset: 0; } }
+
+/* ============================================================
+   ATTENDANCE & STREAK MODALS
+   ============================================================ */
+.attendance-card {
+  position: relative; width: min(800px, 95vw); max-height: 85vh;
+  background: var(--panel-soft); border: 1px solid rgba(var(--wc),.14);
+  border-radius: 24px; padding: 32px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.9);
+  display: flex; flex-direction: column;
+}
+.attendance-header { text-align: center; margin-bottom: 20px; }
+.attendance-header h2 { margin: 0 0 6px; color:var(--strong); font-size: 1.8rem; }
+.attendance-header p { margin: 0; color: var(--accent); font-size: 0.95rem; }
+.attendance-list {
+  flex: 1; overflow-y: auto; background: rgba(var(--wellc), .2);
+  border-radius: 16px; padding: 8px; margin-bottom: 20px;
+}
+.attendance-list::-webkit-scrollbar { width: 8px; }
+.attendance-list::-webkit-scrollbar-track { background: rgba(var(--wellc), .2); border-radius: 8px; }
+.attendance-list::-webkit-scrollbar-thumb { background: rgba(var(--wc),.2); border-radius: 8px; }
+.att-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; border-bottom: 1px solid rgba(var(--wc),.05);
+  transition: background-color .25s var(--ease-smooth);
+}
+.att-row:hover { background: rgba(var(--wc),.03); }
+.att-row:last-child { border-bottom: none; }
+.att-name { color:var(--strong); font-weight: 500; }
+.att-rsvp { font-size: 0.75rem; color: var(--muted); margin-left: 10px; }
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255,100,100,0.2); border: 1px solid rgba(255,100,100,0.4);
+  transition: background-color .35s, border-color .35s; border-radius: 24px;
+}
+.slider:before {
+  position: absolute; content: ""; height: 16px; width: 16px;
+  left: 3px; bottom: 3px; background-color: #ff8a8a;
+  transition: transform .35s var(--ease-out-expo), background-color .35s; border-radius: 50%;
+}
+input:checked + .slider { background-color: rgba(127,232,207,0.2); border-color: var(--accent2); }
+input:checked + .slider:before { transform: translateX(20px); background-color: var(--accent2); }
+
+.streak-modal .modal-card {
+  width: min(480px, 92%); height: 560px; max-height: 92vh; padding: 24px;
+  text-align: left; display: flex; flex-direction: column; overflow: hidden;
+}
+.streak-modal .modal-close { top: 14px; right: 14px; width: 34px; height: 34px; }
+.streak-views { flex: 1; overflow-y: auto; min-height: 0; }
+.streak-views::-webkit-scrollbar { width: 6px; }
+.streak-views::-webkit-scrollbar-track { background: transparent; }
+.streak-views::-webkit-scrollbar-thumb { background: rgba(var(--wc),.15); border-radius: 6px; }
+.streak-view { transition: opacity 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth); }
+.streak-view.hidden { display: none; }
+.streak-view.fade-in { animation: streakViewIn 0.4s var(--ease-out-expo) both; }
+@keyframes streakViewIn { from { opacity: 0; transform: translate3d(0,8px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+.streak-modal-title { text-align: center; margin-bottom: 20px; }
+.streak-modal-title h2 { font-size: 1.35rem; font-weight: 500; color:var(--strong); margin: 0 0 4px; }
+.streak-modal-title p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.streak-cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 0 4px; }
+.streak-cal-month { font-size: 1.05rem; font-weight: 500; color:var(--strong); }
+.streak-nav-btn {
+  width: 34px; height: 34px; border-radius: 50%; background: rgba(var(--wc),.06);
+  border: 1px solid rgba(var(--wc),.1); color: var(--ink); display: grid; place-items: center;
+  cursor: pointer; transition: background-color .3s, transform .4s var(--ease-out-expo), opacity .3s;
+}
+.streak-nav-btn:hover:not(:disabled) { background: rgba(var(--wc),.14); transform: scale(1.1); }
+.streak-nav-btn:active:not(:disabled) { transform: scale(.95); transition-duration: .1s; }
+.streak-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+.streak-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 6px; gap: 4px; }
+.streak-weekday {
+  text-align: center; font-size: 0.68rem; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.12em; padding: 4px 0; font-weight: 500;
+}
+.streak-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; gap: 4px; }
+.streak-cal-grid.fade-in { animation: calGridIn 0.4s var(--ease-out-expo) both; }
+@keyframes calGridIn { from { opacity: 0; transform: translate3d(0,4px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+.cal-cell { width: clamp(32px, 8vw, 44px); height: clamp(32px, 8vw, 44px); display: grid; place-items: center; position: relative; font-size: 0.82rem; color: rgba(var(--inkc),.85); }
+.cal-cell.empty { visibility: hidden; }
+.cal-day-num { position: relative; z-index: 1; transition: color .3s var(--ease-smooth); font-weight: 400; }
+.cal-cell.has-meeting { cursor: pointer; }
+.cal-cell.has-meeting::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; transition: transform .35s var(--ease-out-expo), box-shadow .35s var(--ease-smooth); }
+.cal-cell.present::before { background: rgba(127,232,207,0.18); border: 1.5px solid var(--accent2); box-shadow: 0 0 10px rgba(127,232,207,0.22); }
+.cal-cell.absent::before { background: rgba(255,138,138,0.14); border: 1.5px solid #ff8a8a; }
+.cal-cell.unmarked::before { background: rgba(var(--wc),0.04); border: 1.5px dashed rgba(var(--wc),0.28); }
+.cal-cell.has-meeting:hover::before { transform: scale(1.16); }
+.cal-cell.present:hover::before { box-shadow: 0 0 16px rgba(127,232,207,.4); }
+.cal-cell.absent:hover::before { box-shadow: 0 0 12px rgba(255,138,138,.3); }
+.cal-cell.present:hover .cal-day-num { color: var(--accent2); }
+.cal-cell.absent:hover .cal-day-num { color: #ff8a8a; }
+.streak-legend { display: flex; gap: 16px; justify-content: center; margin-top: 20px; flex-wrap: wrap; font-size: 0.74rem; color: var(--muted); }
+.streak-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.streak-legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.streak-legend .dot.present { background: rgba(127,232,207,0.5); border: 1.5px solid var(--accent2); box-shadow: 0 0 6px rgba(127,232,207,0.4); }
+.streak-legend .dot.absent { background: rgba(255,138,138,0.4); border: 1.5px solid #ff8a8a; }
+.streak-legend .dot.unmarked { background: transparent; border: 1.5px dashed rgba(var(--wc),0.3); }
+.streak-back {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted);
+  cursor: pointer; background: none; border: none; padding: 6px 0; margin-bottom: 20px;
+  transition: color .25s var(--ease-smooth), transform .35s var(--ease-out-expo);
+}
+.streak-back:hover { color:var(--strong); transform: translateX(-3px); }
+.streak-detail-status { display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 500; padding: 5px 12px; border-radius: 100px; margin-bottom: 14px; }
+.streak-detail-status.present { background: rgba(127,232,207,0.15); color: var(--accent2); border: 1px solid rgba(127,232,207,0.4); }
+.streak-detail-status.absent { background: rgba(255,138,138,0.14); color: #ff8a8a; border: 1px solid rgba(255,138,138,0.35); }
+.streak-detail-status.unmarked { background: rgba(var(--wc),0.05); color: var(--muted); border: 1px solid rgba(var(--wc),0.15); }
+.streak-detail-title { font-size: 1.5rem; font-weight: 500; color:var(--strong); margin: 0 0 6px; line-height: 1.25; }
+.streak-detail-date { color: var(--accent); font-size: 0.88rem; margin: 0 0 24px; }
+.streak-detail-section { margin-bottom: 18px; }
+.streak-detail-section h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); margin: 0 0 6px; font-weight: 500; }
+.streak-detail-section div { margin: 0; color: rgba(var(--inkc),0.82); font-size: 0.94rem; line-height: 1.55; }
+.streak-detail-section div p { margin: 0 0 8px 0; }
+.streak-detail-section div p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   FOOTER & LOADER
+   ============================================================ */
+footer { border-top: 1px solid rgba(var(--wc),.07); padding: 38px clamp(16px,4vw,40px) 52px; }
+.foot-inner {
+  max-width: var(--maxw); margin: 0 auto; display: flex; flex-wrap: wrap;
+  gap: 20px; justify-content: space-between; align-items: center;
+  font-size: .86rem; color: rgba(157,194,214,.85);
+}
+.foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.foot-links a { transition: color .3s var(--ease-smooth); }
+.foot-links a:hover { color:var(--strong); }
+
+#loader {
+  position: fixed; inset: 0; z-index: 250; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.6s var(--ease-smooth);
+}
+.loader-spinner {
+  width: 40px; height: 40px; border: 3px solid rgba(var(--wc),0.1);
+  border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 860px) {
+  .dashboard-header { flex-direction: column-reverse; align-items: flex-start; gap: 30px; }
+  .header-profile { margin: 0 auto; }
+  .serif { white-space: normal; }
+  .admin-form { grid-template-columns: 1fr; }
+  .meeting-form-modal { padding: 24px; }
+  .attendance-card { padding: 20px; }
+  .dashboard-grid > .dash-card { grid-column: auto !important; }
+  .support-modal .modal-card { height: 80vh; padding: 20px; }
+  .nav-actions { flex-wrap: wrap; }
+}
+</style>
+<link rel="stylesheet" href="/media.css">
+<link rel="stylesheet" href="/nav-mobile.css">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/dash-extras.css">
+<script src="/nav-mobile.js" defer></script>
+<script src="/nav-pill.js" defer></script>
+<script src="/liquid.js" defer></script>
+<script src="/theme.js" defer></script>
+<script src="/card-anim.js" defer></script>
+<script src="/settings.js" defer></script>
+</head>
+
+<body>
+
+<!-- Red Flash Overlay -->
+<div id="redFlash"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-spinner"></div>
+  <p style="color:var(--muted); font-size:0.9rem; letter-spacing:0.1em; text-transform:uppercase;">Authenticating...</p>
+</div>
+
+<div class="page">
+  <div class="bg" aria-hidden="true">
+    <div class="glow"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Pearl Gavel Club Logo" class="brand-logo">
+        <span class="brand-text">
+          <strong>PEARL</strong>
+          <span>Gavel Club</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#" id="nav-overview" class="active" onclick="switchTab('overview', event)">Overview</a>
+        <a href="#" id="nav-excoms" style="display:none;" onclick="switchTab('excoms', event)">ExComs</a>
+        <a href="#" id="nav-media" onclick="switchTab('media', event)">Media</a>
+        <a href="#" id="nav-home" onclick="switchTab('home', event)">Home</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-nav btn-icon" id="settingsBtn" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button class="btn btn-nav" id="logoutBtn">
+          <span class="hide-xs">Log out</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+    <!-- ========================================== -->
+    <!-- VIEW 1: OVERVIEW (Visible to everyone)     -->
+    <!-- ========================================== -->
+    <div id="view-overview">
+      <section class="dashboard-header">
+        <div class="header-text">
+          <span class="eyebrow" style="display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:100px;background:var(--panel-deep);border:1px solid rgba(var(--wc),.09);font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--inkc),.85);font-weight:400;margin-bottom:20px;">
+            <i style="width:6px;height:6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px rgba(127,232,207,.9);animation:blink 2.8s infinite;"></i> Member Portal
+          </span>
+          
+          <h1 id="welcomeMessage">Welcome back, <span class="serif">Gavelier.</span></h1>
+          <p>This is your personal dashboard. Stay tuned for upcoming meeting schedules, speech sign-ups, and club resources.</p>
+        </div>
+
+        <div class="header-profile">
+          <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Profile Picture" class="profile-pic" id="userProfilePic">
+        </div>
+      </section>
+
+      <section class="dashboard-grid overview-grid" id="overviewGrid">
+        <!-- UPCOMING / PAST MEETINGS: compact square card; clicking opens big meetings modal -->
+        <div class="dash-card mt-tile" id="meetingsTile" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="meetingsModal" aria-label="Upcoming Meetings — open meetings list" onclick="openMeetingsModal(this)">
+          <div class="mt-closed">
+            <h3 style="justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              Upcoming Meetings
+            </h3>
+            <div class="streak-number" id="mtCount">–</div>
+            <p id="mtLabel">Meetings coming up</p>
+            <div class="freeze-badge mt-next">
+              <span>📅</span>
+              <span id="mtNext">Loading…</span>
+            </div>
+            <p class="mt-hint">Click to see upcoming &amp; past →</p>
+          </div>
+        </div>
+
+        <div class="dash-card streak-card" onclick="openStreakModal()">
+          <h3 style="justify-content:center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+            Meeting Streak
+          </h3>
+          <div class="streak-number" id="streakCount">0</div>
+          <p>Consecutive Meetings Attended</p>
+          
+          <div class="freeze-badge">
+            <span>❄️</span>
+            <span id="freezeCount">0</span>
+            <span>Streak Freeze</span>
+          </div>
+          <p class="mt-hint">Click to see your history →</p>
+        </div>
+
+        <!-- STUDENT SUPPORT CARD (Hidden for ExComs) -->
+        <div class="dash-card action-card support-card" id="studentSupportCard" style="display:none;" onclick="openStudentSupportModal()">
+          <div class="action-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <h3 style="justify-content:center; margin:0; font-size:1.2rem;">Need Help?</h3>
+          <p style="font-size:0.85rem; margin-top:8px;">Raise a complaint or request. An ExCom will reply shortly.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: EXCOMS (Visible only to ExComs)    -->
+    <!-- ========================================== -->
+    <div id="view-excoms" style="display:none;">
+      <section class="dashboard-header" style="padding-bottom: 20px;">
+        <div class="header-text">
+          <span class="eyebrow" style="display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:100px;background:var(--panel-deep);border:1px solid rgba(var(--wc),.09);font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--inkc),.85);font-weight:400;margin-bottom:20px;">
+            <i style="width:6px;height:6px;border-radius:50%;background:#ff8a8a;box-shadow:0 0 8px rgba(255,100,100,.9);animation:blink 2.8s infinite;"></i> Admin Access
+          </span>
+          <h1 id="excomHeaderTitle">ExCom Dashboard.</h1>
+          <p id="excomHeaderSub">Manage the club's calendar, attendance, and support.</p>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <!-- Schedule Card -->
+        <div class="dash-card action-card schedule-card" onclick="openMeetingModal()">
+          <div class="action-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <h3 style="justify-content:center; margin:0; font-size:1.2rem;">Schedule a Meeting</h3>
+          <p style="font-size:0.85rem; margin-top:8px;">Click here to open the scheduling form.</p>
+        </div>
+
+        <!-- Manage Meetings Card -->
+        <div class="dash-card action-card manage-card" onclick="openManageModal()">
+          <div class="action-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <h3 style="justify-content:center; margin:0; font-size:1.2rem;">Manage Meetings</h3>
+          <p style="font-size:0.85rem; margin-top:8px;">View, edit, or cancel scheduled meetings.</p>
+        </div>
+
+        <!-- Media Upload Card -->
+        <div class="dash-card action-card media-card-action" onclick="openMediaUploadModal()">
+          <div class="action-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          </div>
+          <h3 style="justify-content:center; margin:0; font-size:1.2rem;">Upload Media</h3>
+          <p style="font-size:0.85rem; margin-top:8px;">Share posts, pictures, or videos with the club.</p>
+        </div>
+
+        <!-- EXCOM SUPPORT CARD -->
+        <div class="dash-card action-card support-card" onclick="openExComSupportModal()">
+          <div class="action-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </div>
+          <h3 style="justify-content:center; margin:0; font-size:1.2rem;">Support Inbox</h3>
+          <p style="font-size:0.85rem; margin-top:8px;">Reply to student requests and complaints.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: MEDIA (Visible to everyone)        -->
+    <!-- ========================================== -->
+    <div id="view-media" style="display:none;">
+      <section class="dashboard-header" style="padding-bottom: 20px;">
+        <div class="header-text">
+          <span class="eyebrow" style="display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:100px;background:var(--panel-deep);border:1px solid rgba(var(--wc),.09);font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--inkc),.85);font-weight:400;margin-bottom:20px;">
+            <i style="width:6px;height:6px;border-radius:50%;background:#ffc864;box-shadow:0 0 8px rgba(255,200,100,.9);animation:blink 2.8s infinite;"></i> Club Media
+          </span>
+          <h1 id="mediaHeaderTitle">Media Feed.</h1>
+          <p id="mediaHeaderSub">See what's happening in the Pearl Gavel Club.</p>
+        </div>
+      </section>
+
+      <div id="mediaStage"></div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div style="display:flex;align-items:center;gap:11px">
+        <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Logo" class="brand-logo" style="width:24px;height:24px;box-shadow:none;">
+        <span>© <span id="year"></span> Pearl Gavel Club</span>
+      </div>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="mailto:hello@pearlgavelclub.org">Contact</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========================================== -->
+<!-- IMAGE VIEWER MODAL                         -->
+<!-- ========================================== -->
+<!-- ========================================== -->
+<!-- SETTINGS MODAL                             -->
+<!-- ========================================== -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-backdrop" onclick="closeSettings()"></div>
+  <div class="modal-card settings-card">
+    <button class="modal-close" onclick="closeSettings()" aria-label="Close settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="settings-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <p>Make the portal yours. Saved on this device.</p>
+    </div>
+
+    <section class="settings-sec" style="--si:0">
+      <h3>Account</h3>
+      <div class="set-profile">
+        <img id="setPic" src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="">
+        <div class="set-who">
+          <strong id="setName">Gavelier</strong>
+          <span id="setRole">Member</span>
+        </div>
+      </div>
+      <div class="set-kv">
+        <span>Admission no.</span><b id="setAdm">—</b>
+        <span>Sign-in</span><b id="setEmail">—</b>
+      </div>
+    </section>
+
+    <section class="settings-sec" style="--si:1">
+      <h3>Theme</h3>
+      <div class="theme-grid" role="radiogroup" aria-label="Theme">
+        <button type="button" class="theme-opt" role="radio" aria-checked="false" data-theme-opt="dark">
+          <span class="theme-prev tp-dark"><i class="tp-bar"></i><i class="tp-card"></i><i class="tp-card b"></i></span>
+          <span class="theme-name">Dark</span>
+          <span class="theme-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        </button>
+        <button type="button" class="theme-opt" role="radio" aria-checked="false" data-theme-opt="light">
+          <span class="theme-prev tp-light"><i class="tp-bar"></i><i class="tp-card"></i><i class="tp-card b"></i></span>
+          <span class="theme-name">Light</span>
+          <span class="theme-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        </button>
+        <button type="button" class="theme-opt" role="radio" aria-checked="false" data-theme-opt="glass">
+          <span class="theme-prev tp-glass"><b class="tp-drop"></b><i class="tp-bar"></i><i class="tp-card"></i><i class="tp-card b"></i></span>
+          <span class="theme-name">Liquid glass</span>
+          <span class="theme-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        </button>
+      </div>
+      <p class="set-note" id="themeNote"></p>
+
+      <div class="lg-custom" id="lgCustom">
+        <button type="button" class="btn btn-edit lg-custom-btn" id="lgCustomBtn" aria-expanded="false" aria-controls="lgPanel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          <span>Customize liquid glass</span>
+          <svg class="lg-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lg-panel" id="lgPanel">
+          <div class="lg-panel-in">
+            <div class="lg-label">Glass colour</div>
+            <div class="lg-presets" id="lgPresets" role="radiogroup" aria-label="Glass colour">
+              <button type="button" role="radio" aria-checked="false" data-preset="darkblue"><i style="--c:#1f5fae"></i>Dark blue</button>
+              <button type="button" role="radio" aria-checked="false" data-preset="lightblue"><i style="--c:#6fbfff"></i>Light blue</button>
+            </div>
+
+            <div class="lg-sliders">
+              <label class="lg-slider"><span class="lg-s-top"><b>Transparency</b><output data-for="transparency"></output></span><input type="range" min="0" max="100" step="1" data-k="transparency"><small>100% = clear liquid glass that bends the page behind it. 0% = frosted glass that blurs it.</small></label>
+              <label class="lg-slider"><span class="lg-s-top"><b>Tint strength</b><output data-for="tintAmt"></output></span><input type="range" min="0" max="100" step="1" data-k="tintAmt"><small>100% = glass fully tinted with the colour. 0% = colourless glass that just shows what's behind it.</small></label>
+              <label class="lg-slider"><span class="lg-s-top"><b>Refraction</b><output data-for="refract"></output></span><input type="range" min="0" max="200" step="5" data-k="refract"><small id="lgRefractNote">How strongly the glass bends the page behind it.</small></label>
+              <div class="lg-slider lg-toggle"><span class="lg-s-top"><b id="lgGlowLbl">Hover glow</b><button type="button" class="sw" role="switch" id="lgGlow" aria-checked="true" aria-labelledby="lgGlowLbl"><i></i></button></span><small>A soft glow that follows your mouse over the glass.</small></div>
+              <label class="lg-slider"><span class="lg-s-top"><b>Jiggle</b><output data-for="jiggle"></output></span><input type="range" min="0" max="200" step="5" data-k="jiggle"><small>Spring and wobble of every button.</small></label>
+            </div>
+            <div class="lg-foot">
+              <span>The header follows these settings too.</span>
+              <button type="button" class="btn btn-nav" id="lgReset">Reset glass</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-sec" style="--si:2">
+      <h3>Display</h3>
+      <div class="set-row">
+        <div class="t"><strong>Text size</strong><small>Make everything a little smaller or larger.</small></div>
+        <div class="seg" role="radiogroup" aria-label="Text size" data-pref="size">
+          <i class="seg-thumb"></i>
+          <button type="button" role="radio" aria-checked="false" data-value="sm">Small</button>
+          <button type="button" role="radio" aria-checked="false" data-value="md">Default</button>
+          <button type="button" role="radio" aria-checked="false" data-value="lg">Large</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <div class="t"><strong>Reduce motion</strong><small>Turns off animations, ripples and drifting effects.</small></div>
+        <button type="button" class="sw" role="switch" aria-checked="false" data-switch="motion" aria-label="Reduce motion"><i></i></button>
+      </div>
+    </section>
+
+    <section class="settings-sec" style="--si:3">
+      <h3>Dashboard</h3>
+      <div class="set-row">
+        <div class="t"><strong>Open on</strong><small>The tab you land on after signing in.</small></div>
+        <div class="seg" role="radiogroup" aria-label="Start page" data-pref="start">
+          <i class="seg-thumb"></i>
+          <button type="button" role="radio" aria-checked="false" data-value="overview">Overview</button>
+          <button type="button" role="radio" aria-checked="false" data-value="media">Media</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <div class="t"><strong>Expand next meeting</strong><small>Automatically open the next upcoming meeting.</small></div>
+        <button type="button" class="sw" role="switch" aria-checked="false" data-switch="autoopen" aria-label="Expand next meeting"><i></i></button>
+      </div>
+      <div class="set-row">
+        <div class="t"><strong>Show streak card</strong><small>Your meeting streak on the overview page.</small></div>
+        <button type="button" class="sw" role="switch" aria-checked="true" data-switch="streak" aria-label="Show streak card"><i></i></button>
+      </div>
+    </section>
+
+    <div class="settings-foot">
+      <button type="button" class="btn btn-edit" id="resetPrefsBtn">Reset to defaults</button>
+      <button type="button" class="btn btn-cancel" id="settingsLogoutBtn">Log out</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal image-viewer-modal" id="imageModal">
+  <div class="modal-backdrop" onclick="closeImageModal()"></div>
+  <div class="image-viewer-card">
+    <button class="modal-close" onclick="closeImageModal()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="fullSizeImage" src="" alt="Full size image">
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MANAGE MEETINGS MODAL                      -->
+<!-- ========================================== -->
+<div class="modal" id="manageMeetingsModal">
+  <div class="modal-backdrop" onclick="closeManageModal()"></div>
+  <div class="modal-card manage-modal-card">
+    <button class="modal-close" onclick="closeManageModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 style="margin-top:0; margin-bottom:24px; font-size:1.6rem; color:var(--strong); font-weight:500;">Manage Meetings</h3>
+    <div id="adminMeetingsList">
+      <p style="color: var(--muted);">Loading meetings...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MEDIA UPLOAD MODAL                         -->
+<!-- ========================================== -->
+<div class="modal" id="mediaUploadModal">
+  <div class="modal-backdrop" onclick="closeMediaUploadModal()"></div>
+  <div class="modal-card meeting-form-modal">
+    <button class="modal-close" onclick="closeMediaUploadModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <h3 style="margin-top:0; margin-bottom:24px; font-size:1.6rem; color:var(--strong); font-weight:500;">Upload Media</h3>
+    
+    <form id="mediaUploadForm" class="admin-form" style="grid-template-columns: 1fr;">
+      <div class="form-group">
+        <label>Media Type</label>
+        <select id="mediaType" required style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none; width: 100%; font-family: inherit; font-size: 0.95rem;">
+          <option value="post">Post (Text + Optional Image)</option>
+          <option value="pic">Picture Post</option>
+          <option value="short">Short (vertical video)</option>
+          <option value="video">Video (long form)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="mediaTitle" required style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none;">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="mediaDescription" rows="3" required style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none; resize: vertical;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Media URL (optional for Post, required for others)</label>
+        <input type="url" id="mediaUrl" placeholder="https://example.com/video.mp4" style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none;">
+        <small style="color:var(--muted);">Shorts and Videos: a direct .mp4 / .webm link (gets our glass player) or a YouTube link.</small>
+      </div>
+      <div class="form-group">
+        <label>Other qualities (optional, direct video files only)</label>
+        <textarea id="mediaQualities" rows="3" placeholder="720p https://example.com/video-720.mp4&#10;480p https://example.com/video-480.mp4" style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none; resize: vertical;"></textarea>
+        <small style="color:var(--muted);">One per line: a label, a space, then the link. Viewers can pick these in the player's settings.</small>
+      </div>
+      <div class="form-group">
+        <label>Thumbnail URL (optional, for Shorts and Videos)</label>
+        <input type="url" id="mediaThumb" placeholder="https://example.com/thumbnail.jpg" style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none;">
+      </div>
+      
+      <button type="submit" class="btn btn-schedule" style="margin-top: 10px;">Publish Post</button>
+    </form>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MEETING FORM MODAL                         -->
+<!-- ========================================== -->
+<div class="modal" id="meetingModal">
+  <div class="modal-backdrop" onclick="closeMeetingModal()"></div>
+  <div class="modal-card meeting-form-modal">
+    <button class="modal-close" onclick="closeMeetingModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <h3 id="formTitle" style="margin-top:0; margin-bottom:24px; font-size:1.6rem; color:var(--strong); font-weight:500;">Schedule a Meeting</h3>
+    
+    <form id="scheduleForm" class="admin-form">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="meetingDate" required style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none;">
+      </div>
+      <div class="form-group">
+        <label>Start Time</label>
+        <input type="time" id="meetingTime" required style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none;">
+      </div>
+      <div class="form-group">
+        <label>End Time</label>
+        <input type="time" id="meetingEndTime" required style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none;">
+      </div>
+      
+      <div class="form-group full-width">
+        <label>Theme</label>
+        <div class="rich-editor-container">
+          <div class="rich-toolbar">
+            <button type="button" onmousedown="event.preventDefault(); formatDoc('bold')"><b>B</b></button>
+            <button type="button" onmousedown="event.preventDefault(); formatDoc('italic')"><i>I</i></button>
+            <button type="button" onmousedown="event.preventDefault(); formatDoc('underline')"><u>U</u></button>
+            <select onchange="formatDoc('fontName', this.value)" onmousedown="event.preventDefault()">
+              <option value="Outfit">Outfit</option>
+              <option value="Instrument Serif">Serif</option>
+              <option value="Arial">Arial</option>
+            </select>
+          </div>
+          <div class="rich-input single-line" id="meetingTheme" contenteditable="true" data-placeholder="e.g., The Power of Small Talk"></div>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label>About the Theme</label>
+        <div class="rich-editor-container">
+          <div class="rich-toolbar">
+            <button type="button" onmousedown="event.preventDefault(); formatDoc('bold')"><b>B</b></button>
+            <button type="button" onmousedown="event.preventDefault(); formatDoc('italic')"><i>I</i></button>
+            <button type="button" onmousedown="event.preventDefault(); formatDoc('underline')"><u>U</u></button>
+            <select onchange="formatDoc('fontName', this.value)" onmousedown="event.preventDefault()">
+              <option value="Outfit">Outfit</option>
+              <option value="Instrument Serif">Serif</option>
+              <option value="Arial">Arial</option>
+            </select>
+          </div>
+          <div class="rich-input" id="meetingAbout" contenteditable="true" data-placeholder="Provide a brief description about what the theme means..."></div>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Rules / Guidelines</label>
+        <div class="rich-editor-container">
+          <div class="rich-toolbar">
+            <button type="button" onmousedown="event.preventDefault(); formatDoc('bold')"><b>B</b></button>
+            <button type="button" onmousedown="event.preventDefault(); formatDoc('italic')"><i>I</i></button>
+            <button type="button" onmousedown="event.preventDefault(); formatDoc('underline')"><u>U</u></button>
+            <select onchange="formatDoc('fontName', this.value)" onmousedown="event.preventDefault()">
+              <option value="Outfit">Outfit</option>
+              <option value="Instrument Serif">Serif</option>
+              <option value="Arial">Arial</option>
+            </select>
+          </div>
+          <div class="rich-input" id="meetingRules" contenteditable="true" data-placeholder="e.g., Speeches must be under 5 minutes. No phones allowed."></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Flyers -->
+      <div class="form-group full-width">
+        <label>Flyer Image URLs</label>
+        <div id="flyerContainer">
+          <div class="image-input-group">
+            <input type="url" class="flyer-input" placeholder="https://example.com/flyer.jpg">
+          </div>
+        </div>
+        <button type="button" class="add-btn" onclick="addFlyerInput()">+ Add Flyer</button>
+      </div>
+
+      <!-- Dynamic Agendas -->
+      <div class="form-group full-width">
+        <label>Agenda Image URLs</label>
+        <div id="agendaContainer">
+          <div class="image-input-group">
+            <input type="url" class="agenda-input" placeholder="https://example.com/agenda.jpg">
+          </div>
+        </div>
+        <button type="button" class="add-btn" onclick="addAgendaInput()">+ Add Agenda</button>
+      </div>
+      
+      <div style="grid-column: 1 / -1; display: flex; gap: 10px; margin-top: 10px;">
+        <button type="submit" class="btn btn-schedule" id="submitBtn" style="margin-top: 0;">Publish Meeting</button>
+        <button type="button" class="btn btn-cancel" id="cancelEditBtn" style="display:none; padding: 14px 24px; font-size: 0.95rem;" onclick="cancelEditMode()">Cancel Edit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- CLOSE TICKET MODAL                         -->
+<!-- ========================================== -->
+<div class="modal" id="closeTicketModal" style="z-index: 300;">
+  <div class="modal-backdrop" onclick="closeCloseTicketModal()"></div>
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeCloseTicketModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 style="margin-top:0; margin-bottom:16px; color:var(--strong);">Resolve Request</h3>
+    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:left;">Is the work done? Briefly explain what you did so the student knows.</p>
+    
+    <div class="form-group full-width" style="margin-bottom:20px;">
+      <textarea id="resolutionText" rows="4" placeholder="What did you do to resolve this?" style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none; resize: vertical; width:100%; font-family:inherit;"></textarea>
+    </div>
+    
+    <button class="btn btn-schedule" onclick="submitCloseTicket()" style="background: #ff8a8a; color: var(--on-accent);">Close Request</button>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- SUPPORT MODAL (Both Students and ExComs)   -->
+<!-- ========================================== -->
+<div class="modal support-modal" id="supportModal">
+  <div class="modal-backdrop" onclick="closeSupportModal()"></div>
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeSupportModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="support-views">
+      <!-- LIST VIEW -->
+      <div id="supportListView" class="support-view">
+        <div class="support-header">
+          <h2 id="supportTitle">Support Tickets</h2>
+          <p id="supportSubtitle">View and manage your requests.</p>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="support-tabs">
+          <button class="support-tab active" id="tabActive" onclick="switchTicketTab('active')">Active</button>
+          <button class="support-tab" id="tabPast" onclick="switchTicketTab('past')">Past Requests</button>
+        </div>
+
+        <div id="ticketList" style="margin-bottom:20px;">
+          <!-- Tickets load here -->
+        </div>
+        
+        <!-- Create Ticket Button (Only for Students) -->
+        <button id="newTicketBtn" class="btn btn-schedule" style="display:none;" onclick="showCreateTicketView()">+ Create New Request</button>
+      </div>
+
+      <!-- CREATE VIEW -->
+      <div id="supportCreateView" class="support-view hidden">
+        <button class="streak-back" onclick="backToTicketList()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          Back to tickets
+        </button>
+        <div class="support-header" style="text-align:left; margin-bottom:16px;">
+          <h2>Raise a Request</h2>
+          <p>Let an ExCom know what you need.</p>
+        </div>
+        <div class="form-group full-width" style="margin-bottom:16px;">
+          <label>Subject</label>
+          <input type="text" id="ticketSubject" placeholder="Briefly state your issue" style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none;">
+        </div>
+        <div class="form-group full-width" style="margin-bottom:20px;">
+          <label>Message</label>
+          <textarea id="ticketMessage" rows="5" placeholder="Provide more details..." style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(var(--wc),.14); color:var(--strong); outline: none; resize: vertical;"></textarea>
+        </div>
+        <button class="btn btn-schedule" onclick="submitTicket()">Submit Request</button>
+      </div>
+
+      <!-- CHAT VIEW -->
+      <div id="supportChatView" class="support-view hidden">
+        <button class="streak-back" onclick="backToTicketList()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          Back to tickets
+        </button>
+        
+        <div class="chat-header-row">
+          <div class="support-header" style="text-align:left; margin-bottom:0;">
+            <h2 id="chatSubject">Subject</h2>
+            <p id="chatStatus">Status</p>
+          </div>
+          <button id="closeTicketBtn" class="close-ticket-btn" onclick="openCloseTicketModal()">Close Request</button>
+        </div>
+
+        <div class="chat-container" id="chatContainer"></div>
+        
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Type your reply..." onkeypress="handleChatKeyPress(event)">
+          <button class="chat-send-btn" onclick="sendChatMessage()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- RSVP MODAL                                 -->
+<!-- ========================================== -->
+<div class="modal" id="rsvpModal">
+  <div class="modal-backdrop" onclick="closeRsvpModal()"></div>
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeRsvpModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div id="rsvpStep1" class="rsvp-step">
+      <h2>Are you attending?</h2>
+      <p>Please let us know if you can make it.</p>
+      
+      <div class="rsvp-info-box">
+        <p id="rsvpTheme">Theme</p>
+        <p id="rsvpDate">Date & Time</p>
+      </div>
+
+      <div class="rsvp-actions">
+        <button class="btn btn-present" onclick="selectPresent()">Present</button>
+        <button class="btn btn-absent" onclick="selectAbsent()">Absent</button>
+      </div>
+
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:16px; font-style:italic; line-height:1.5;">
+        ⚠️ You can only RSVP <strong>once</strong> per meeting. Your choice is final — choose carefully.
+      </p>
+    </div>
+
+    <div id="rsvpStep2" class="rsvp-step" style="display:none;">
+      <h2>Food Preference</h2>
+      <p>Will you be eating with us?</p>
+      
+      <div class="food-options">
+        <label class="food-label">
+          <input type="radio" name="food" value="Veg" checked>
+          <span>Veg</span>
+        </label>
+        <label class="food-label">
+          <input type="radio" name="food" value="Non-Veg">
+          <span>Non-Veg</span>
+        </label>
+      </div>
+      
+      <input type="text" id="rsvpAdditional" placeholder="Any additional requests? (Optional)">
+      <button class="btn btn-schedule" onclick="submitPresent()">Confirm RSVP</button>
+    </div>
+
+    <div id="rsvpStep3" class="rsvp-step" style="display:none; padding: 20px 0;">
+      <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+      </svg>
+      <h3 style="font-size:1.6rem; color:var(--strong); margin:0 0 10px;">RSVP Confirmed!</h3>
+      <p id="rsvpSuccessMsg" style="color:var(--muted); font-size:1rem;"></p>
+      
+      <p id="rsvpLockMessage" style="font-size:0.82rem; color:var(--muted); margin-top:16px; font-style:italic; line-height:1.5;">
+        🔒 Your RSVP is final and cannot be changed.<br>
+        Contact an ExCom if you need to make an update.
+      </p>
+
+      <button id="changeRsvpBtn" class="btn btn-edit" style="display:none; margin-top:16px; width:100%;" onclick="changeRsvp()">Change RSVP</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- ATTENDANCE MODAL (ExComs Only)             -->
+<!-- ========================================== -->
+<div class="modal" id="attendanceModal">
+  <div class="modal-backdrop" onclick="closeAttendanceModal()"></div>
+  <div class="attendance-card">
+    <button class="modal-close" onclick="closeAttendanceModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    
+    <div class="attendance-header">
+      <h2>Take Attendance</h2>
+      <p id="attendanceMeetingTitle">Meeting Theme</p>
+    </div>
+
+    <div class="attendance-list" id="attendanceList">
+      <!-- Loaded via JS -->
+    </div>
+
+    <button class="btn btn-schedule" onclick="saveAttendance()">Save Attendance</button>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- STREAK CALENDAR MODAL                      -->
+<!-- ========================================== -->
+<div class="modal streak-modal" id="streakModal">
+  <div class="modal-backdrop" onclick="closeStreakModal()"></div>
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeStreakModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="streak-views">
+      <div id="streakCalView" class="streak-view">
+        <div class="streak-modal-title">
+          <h2>Your Meeting History</h2>
+          <p>Tap any highlighted day to see details</p>
+        </div>
+
+        <div class="streak-cal-header">
+          <button class="streak-nav-btn" id="calPrevBtn" onclick="changeMonth(-1)" aria-label="Previous month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <div class="streak-cal-month" id="calMonthLabel">Month Year</div>
+          <button class="streak-nav-btn" id="calNextBtn" onclick="changeMonth(1)" aria-label="Next month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="streak-weekdays">
+          <div class="streak-weekday">Sun</div>
+          <div class="streak-weekday">Mon</div>
+          <div class="streak-weekday">Tue</div>
+          <div class="streak-weekday">Wed</div>
+          <div class="streak-weekday">Thu</div>
+          <div class="streak-weekday">Fri</div>
+          <div class="streak-weekday">Sat</div>
+        </div>
+
+        <div class="streak-cal-grid" id="calGrid"></div>
+
+        <div class="streak-legend">
+          <span><i class="dot present"></i>Attended</span>
+          <span><i class="dot absent"></i>Missed</span>
+          <span><i class="dot unmarked"></i>Not marked</span>
+        </div>
+      </div>
+
+      <div id="streakDetailView" class="streak-view hidden">
+        <button class="streak-back" onclick="backToCalendar()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          Back to calendar
+        </button>
+
+        <div class="streak-detail-status" id="detailStatus">Status</div>
+        <h2 class="streak-detail-title" id="detailTheme">Theme</h2>
+        <p class="streak-detail-date" id="detailDate">Date & Time</p>
+
+        <div class="streak-detail-section">
+          <h4>About</h4>
+          <div id="detailAbout"></div>
+        </div>
+
+        <div class="streak-detail-section">
+          <h4>Rules</h4>
+          <div id="detailRules"></div>
+        </div>
+
+        <div class="streak-detail-section" id="detailFlyersSection">
+          <h4>Flyers</h4>
+          <div class="image-gallery" id="detailFlyers"></div>
+        </div>
+
+        <div class="streak-detail-section" id="detailAgendasSection">
+          <h4>Agenda</h4>
+          <div class="image-gallery" id="detailAgendas"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MEETINGS MODAL (Upcoming & Past)           -->
+<!-- ========================================== -->
+<div class="modal meetings-modal" id="meetingsModal" role="dialog" aria-modal="true" aria-labelledby="meetingsModalTitle">
+  <div class="modal-backdrop" onclick="closeMeetingsModal()"></div>
+  <div class="modal-card meetings-modal-card">
+    <button class="modal-close" onclick="closeMeetingsModal()" aria-label="Close meetings">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="mt-expanded" id="meetingsPanel">
+      <div class="mt-head">
+        <h3 id="meetingsModalTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Meetings
+        </h3>
+        <div class="mt-tabs" role="tablist" aria-label="Meetings" style="--i:0">
+          <i class="mt-thumb"></i>
+          <button type="button" role="tab" aria-selected="true" data-pane="upcoming">Upcoming <b id="mtUpN"></b></button>
+          <button type="button" role="tab" aria-selected="false" data-pane="past">Past <b id="mtPastN"></b></button>
+        </div>
+      </div>
+      <div class="mt-panes">
+        <div class="mt-pane" data-pane="upcoming" role="tabpanel">
+          <div id="meetingsList">
+            <div class="mi-skel" aria-label="Loading meetings"></div>
+            <div class="mi-skel" style="animation-delay:.15s"></div>
+          </div>
+        </div>
+        <div class="mt-pane hidden" data-pane="past" role="tabpanel">
+          <div id="pastMeetingsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FIREBASE & LOGIC ===================== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, setDoc, getDoc, writeBatch, updateDoc, where, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { initMedia } from "/media.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDduauqRyaR-G2QZYok3YZRypC_8VHUffk",
+    authDomain: "pearlgavelclub.firebaseapp.com",
+    projectId: "pearlgavelclub",
+    storageBucket: "pearlgavelclub.firebasestorage.app",
+    messagingSenderId: "1004163489261",
+    appId: "1:1004163489261:web:1980c6c44a24f693e65be4",
+    measurementId: "G-6ZRKC8TWSP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  let currentUserIsExCom = false;
+  let currentUserAdmission = "";
+  let currentUserName = "";
+  let allGaveliers = [];
+  let allMeetings = [];
+  let allTickets = [];
+
+  let activeMeetingId = "";
+  let activeAttendanceMeetingId = "";
+  let editingMeetingId = null;
+  let activeTicketId = null;
+  let unsubscribeMessages = null;
+  let currentTicketFilter = 'active';
+
+  // ==========================================
+  // HELPERS — Formatting
+  // ==========================================
+  function formatTime(t) {
+    if (!t) return '';
+    const [h, m] = t.split(':').map(Number);
+    const d = new Date();
+    d.setHours(h, m, 0, 0);
+    return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+
+  function formatTimeRange(start, end) {
+    if (!start) return '';
+    if (!end) return formatTime(start);
+    return `${formatTime(start)} – ${formatTime(end)}`;
+  }
+
+  // ==========================================
+  // RICH TEXT EDITOR LOGIC
+  // ==========================================
+  window.formatDoc = function(cmd, value = null) {
+    document.execCommand(cmd, false, value);
+    if (document.activeElement && document.activeElement.classList.contains('rich-input')) {
+      document.activeElement.focus();
+    } else {
+      const activeEditor = document.querySelector('.meeting-form-modal .rich-input:focus');
+      if (activeEditor) activeEditor.focus();
+    }
+  };
+
+  document.getElementById('meetingTheme').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') e.preventDefault();
+  });
+
+  // Dynamic Image Inputs
+  window.addFlyerInput = function() {
+    const container = document.getElementById('flyerContainer');
+    const div = document.createElement('div');
+    div.className = 'image-input-group';
+    div.innerHTML = `
+      <input type="url" class="flyer-input" placeholder="https://example.com/flyer.jpg">
+      <button type="button" class="remove-img-btn" onclick="this.parentElement.remove()">✕</button>
+    `;
+    container.appendChild(div);
+  }
+
+  window.addAgendaInput = function() {
+    const container = document.getElementById('agendaContainer');
+    const div = document.createElement('div');
+    div.className = 'image-input-group';
+    div.innerHTML = `
+      <input type="url" class="agenda-input" placeholder="https://example.com/agenda.jpg">
+      <button type="button" class="remove-img-btn" onclick="this.parentElement.remove()">✕</button>
+    `;
+    container.appendChild(div);
+  }
+
+  const media = initMedia({
+    db,
+    getUser: () => ({ admission: currentUserAdmission, name: currentUserName, isExcom: currentUserIsExCom }),
+    onImage: (url) => window.openImageModal(url)
+  });
+
+  // ==========================================
+  // 1. TAB SWITCHING
+  // ==========================================
+  window.switchTab = function(tabName, event) {
+    if (event) event.preventDefault();
+    
+    // Redirect to the landing page if 'home' is clicked
+    if (tabName === 'home') {
+      window.location.href = '/';
+      return;
+    }
+
+    document.getElementById('nav-overview').classList.remove('active');
+    document.getElementById('nav-excoms').classList.remove('active');
+    document.getElementById('nav-media').classList.remove('active');
+    document.getElementById('view-overview').style.display = 'none';
+    document.getElementById('view-excoms').style.display = 'none';
+    document.getElementById('view-media').style.display = 'none';
+
+    if (tabName === 'overview') {
+      document.getElementById('view-overview').style.display = 'block';
+      document.getElementById('nav-overview').classList.add('active');
+    } else if (tabName === 'excoms') {
+      document.getElementById('view-excoms').style.display = 'block';
+      document.getElementById('nav-excoms').classList.add('active');
+    } else if (tabName === 'media') {
+      document.getElementById('view-media').style.display = 'block';
+      document.getElementById('nav-media').classList.add('active');
+    }
+    const incoming = document.getElementById('view-' + tabName);
+    if (incoming) { incoming.classList.remove('view-in'); void incoming.offsetWidth; incoming.classList.add('view-in'); }
+    media.setActive(tabName === 'media');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ==========================================
+  // IMAGE VIEWER LOGIC
+  // ==========================================
+  window.openImageModal = function(url) {
+    const imgModal = document.getElementById('imageModal');
+    const trigger = (window.event && window.event.currentTarget) || document.activeElement;
+    if (window.CardAnim) window.CardAnim.markOrigin(imgModal, trigger);
+    document.getElementById('fullSizeImage').src = url;
+    imgModal.classList.add('open');
+  }
+
+  window.closeImageModal = function() {
+    document.getElementById('imageModal').classList.remove('open');
+  }
+
+  // ==========================================
+  // 2. AUTH & USER DATA
+  // ==========================================
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      const email = user.email; 
+      currentUserAdmission = email.split('@')[0].toUpperCase(); 
+
+      try {
+        const q = query(collection(db, "gaveliers"), where("admissionNo", "==", currentUserAdmission));
+        const querySnapshot = await getDocs(q);
+
+        if (!querySnapshot.empty) {
+          const foundUser = querySnapshot.docs[0].data();
+          
+          currentUserName = foundUser.name;
+          window.dispatchEvent(new CustomEvent('pgc:user', { detail: { name: foundUser.name, admission: currentUserAdmission, role: foundUser.role || 'Gavelier', imageUrl: foundUser.imageUrl || '', email } }));
+          document.getElementById('welcomeMessage').innerHTML = `Welcome back, <span class="serif">Gav. ${foundUser.name}.</span>`;
+          if (foundUser.imageUrl && foundUser.imageUrl.trim() !== "") {
+            document.getElementById('userProfilePic').src = foundUser.imageUrl;
+          }
+
+          if (foundUser.role && foundUser.role !== "Gavelier") {
+            currentUserIsExCom = true;
+            document.getElementById('nav-excoms').style.display = 'inline-block';
+            document.getElementById('studentSupportCard').style.display = 'none';
+            
+            const allSnap = await getDocs(collection(db, "gaveliers"));
+            allSnap.forEach(d => allGaveliers.push(d.data()));
+          } else {
+            document.getElementById('studentSupportCard').style.display = 'flex';
+          }
+        }
+        
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 600);
+
+        loadMeetings();
+        loadTickets();
+        media.start();
+        if (window.Prefs && Prefs.get('start') === 'media') window.switchTab('media');
+
+      } catch (err) {
+        console.error("Error fetching user data:", err);
+        document.getElementById('loader').style.display = 'none';
+      }
+    } else {
+      window.location.href = '/';
+    }
+  });
+
+  // ==========================================
+  // 3. MEETINGS & STREAK
+  // ==========================================
+  const meetingsList = document.getElementById('meetingsList');
+  const adminMeetingsList = document.getElementById('adminMeetingsList');
+
+  // Meetings are compact boxes that expand when clicked (state survives live updates)
+  const expandedMeetings = new Set();
+  let meetingsInitialised = false;
+  function toggleMeeting(item) {
+    const open = !item.classList.contains('open');
+    item.classList.toggle('open', open);
+    const head = item.querySelector('.mi-head');
+    if (head) head.setAttribute('aria-expanded', String(open));
+    if (open) expandedMeetings.add(item.dataset.id); else expandedMeetings.delete(item.dataset.id);
+  }
+  const pastMeetingsList = document.getElementById('pastMeetingsList');
+  const meetingsPanel = document.getElementById('meetingsPanel');
+  meetingsPanel.addEventListener('click', (e) => {
+    const head = e.target.closest('.mi-head');
+    if (head) toggleMeeting(head.closest('.mi'));
+  });
+  meetingsPanel.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('mi-head')) {
+      e.preventDefault();
+      toggleMeeting(e.target.closest('.mi'));
+    }
+  });
+
+
+  // ---- the meetings tile opens the big #meetingsModal popup ----
+  const tile = document.getElementById('meetingsTile');
+  const meetingsModal = document.getElementById('meetingsModal');
+  const mtTabs = meetingsModal.querySelector('.mt-tabs');
+  const EASE = 'cubic-bezier(.16,1,.3,1)';
+  const motionOK = () => !(document.documentElement.dataset.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  window.openMeetingsModal = function(triggerEl) {
+    if (meetingsModal.classList.contains('open')) return;
+    if (window.CardAnim) window.CardAnim.markOrigin(meetingsModal, triggerEl || tile);
+    meetingsModal.classList.add('open');
+    setTimeout(() => {
+      const c = meetingsModal.querySelector('.modal-close');
+      c && c.focus({ preventScroll: true });
+    }, 60);
+  };
+
+  window.closeMeetingsModal = function() {
+    if (!meetingsModal.classList.contains('open')) return;
+    meetingsModal.classList.remove('open');
+    if (tile && tile.focus) tile.focus({ preventScroll: true });
+  };
+
+  tile.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target === tile) {
+      e.preventDefault();
+      window.openMeetingsModal(tile);
+    }
+  });
+
+  function showPane(name, instant) {
+    const panes = [...meetingsModal.querySelectorAll('.mt-pane')];
+    const cur = panes.find(p => !p.classList.contains('hidden'));
+    if (cur && cur.dataset.pane === name) return;
+    mtTabs.style.setProperty('--i', name === 'past' ? 1 : 0);
+    mtTabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.pane === name)));
+    panes.forEach(p => p.classList.toggle('hidden', p.dataset.pane !== name));
+    const next = panes.find(p => p.dataset.pane === name);
+    if (!instant && motionOK()) next.animate([{ opacity: 0, transform: `translateX(${name === 'past' ? 24 : -24}px)` }, { opacity: 1, transform: 'none' }], { duration: 480, easing: EASE });
+  }
+  mtTabs.addEventListener('click', (e) => { const b = e.target.closest('button[data-pane]'); if (b) showPane(b.dataset.pane); });
+
+  function updateTile(upcoming, pastCount) {
+    const n = upcoming.length;
+    document.getElementById('mtCount').textContent = n;
+    document.getElementById('mtLabel').textContent = n === 1 ? 'Meeting coming up' : 'Meetings coming up';
+    document.getElementById('mtUpN').textContent = n ? '· ' + n : '';
+    document.getElementById('mtPastN').textContent = pastCount ? '· ' + pastCount : '';
+    const nx = upcoming[0];
+    document.getElementById('mtNext').textContent = nx
+      ? 'Next: ' + nx.dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+      : (pastCount ? 'Nothing scheduled yet' : 'No meetings yet');
+  }
+
+  function loadMeetings() {
+    const q = query(collection(db, "meetings"), orderBy("date", "asc"));
+    
+    onSnapshot(q, (snapshot) => {
+      allMeetings = [];
+      snapshot.forEach(d => allMeetings.push({ id: d.id, ...d.data() }));
+
+      if (snapshot.empty) {
+        meetingsList.innerHTML = '<p class="mt-empty">No meetings scheduled yet.</p>';
+        pastMeetingsList.innerHTML = '<p class="mt-empty">No past meetings yet.</p>';
+        updateTile([], 0);
+        if(adminMeetingsList) adminMeetingsList.innerHTML = '<p style="color: var(--muted);">No meetings scheduled yet.</p>';
+        return;
+      }
+
+      meetingsList.innerHTML = '';
+      pastMeetingsList.innerHTML = '';
+      if(adminMeetingsList) adminMeetingsList.innerHTML = '';
+      let upHtml = '', pastHtml = '';
+      const upcomingMeta = []; let pastCount = 0;
+      const firstLoad = !meetingsInitialised;
+      let firstUpcomingId = null;
+      if (!meetingsInitialised && window.Prefs && Prefs.get('autoopen') === 'on') {
+        const t0 = new Date().toISOString().split('T')[0];
+        const nxt = snapshot.docs.find(d => d.data().date >= t0);
+        if (nxt) expandedMeetings.add(nxt.id);
+      }
+      meetingsInitialised = true;
+
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        const docId = docSnap.id;
+        
+        const dateObj = new Date(data.date + 'T' + data.time);
+        const formattedDate = dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+        const timeRange = formatTimeRange(data.time, data.endTime);
+        
+        // Build flyers and agendas HTML
+        let flyerHtml = '';
+        if (data.flyers && data.flyers.length > 0) {
+          flyerHtml = `<div class="meeting-info-block"><span class="meeting-info-label">Flyers</span><div class="image-gallery">${data.flyers.map(url => `<img src="${url}" onclick="event.stopPropagation(); openImageModal('${url}')">`).join('')}</div></div>`;
+        }
+        let agendaHtml = '';
+        if (data.agendas && data.agendas.length > 0) {
+          agendaHtml = `<div class="meeting-info-block"><span class="meeting-info-label">Agenda</span><div class="image-gallery">${data.agendas.map(url => `<img src="${url}" onclick="event.stopPropagation(); openImageModal('${url}')">`).join('')}</div></div>`;
+        }
+
+        const todayStr = new Date().toISOString().split('T')[0];
+        const dayDiff = Math.round((new Date(data.date + 'T00:00') - new Date(todayStr + 'T00:00')) / 86400000);
+        const chip = dayDiff < 0 ? ['Past', 'past'] : dayDiff === 0 ? ['Today', 'now'] : dayDiff === 1 ? ['Tomorrow', 'soon'] : dayDiff <= 7 ? [`In ${dayDiff} days`, 'soon'] : [`In ${dayDiff} days`, ''];
+        const mon = dateObj.toLocaleDateString('en-US', { month: 'short' });
+        const dayNum = dateObj.getDate();
+        if (dayDiff >= 0 && !firstUpcomingId) firstUpcomingId = docId;
+        const isOpen = expandedMeetings.has(docId);
+
+        const overviewHtml = `
+          <div class="meeting-item mi${isOpen ? ' open' : ''}" data-id="${docId}">
+            <div class="mi-head" role="button" tabindex="0" aria-expanded="${isOpen}" aria-controls="mi-${docId}">
+              <div class="mi-date"><span class="mi-mon">${mon}</span><span class="mi-day">${dayNum}</span></div>
+              <div class="meeting-title">
+                <h4>${data.theme}</h4>
+                <p>${formattedDate} · ${timeRange}</p>
+              </div>
+              <span class="mi-chip ${chip[1]}">${chip[0]}</span>
+              <svg class="mi-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <div class="mi-body" id="mi-${docId}">
+              <div class="mi-inner">
+                <div class="meeting-details">
+                  <div class="meeting-info-block">
+                    <span class="meeting-info-label">About</span>
+                    <div class="meeting-info-text">${data.about}</div>
+                  </div>
+                  <div class="meeting-info-block">
+                    <span class="meeting-info-label">Rules</span>
+                    <div class="meeting-info-text">${data.rules}</div>
+                  </div>
+                  ${flyerHtml}
+                  ${agendaHtml}
+                  ${dayDiff < 0
+                    ? '<div class="mi-actions mi-ended">This meeting has ended.</div>'
+                    : `<div class="mi-actions">
+                    <button type="button" class="btn btn-present" onclick="openRsvpModal('${docId}')">RSVP for this meeting</button>
+                  </div>`}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        if (dayDiff < 0) { pastHtml = overviewHtml + pastHtml; pastCount++; }      // past: newest first
+        else { upHtml += overviewHtml; upcomingMeta.push({ dateObj }); }          // upcoming: soonest first
+
+        if (currentUserIsExCom && adminMeetingsList) {
+          const adminHtml = `
+            <div class="meeting-item" style="display:flex; justify-content:space-between; align-items:center; padding: 16px; cursor: default;">
+              <div class="meeting-title">
+                <h4>${data.theme}</h4>
+                <p>${formattedDate} at ${timeRange}</p>
+              </div>
+              <div style="display:flex; gap: 8px;">
+                <button class="btn btn-edit" onclick="window.editMeeting('${docId}')">Edit</button>
+                <button class="btn btn-attendance" onclick="openAttendanceModal('${docId}')">Take Attendance</button>
+                <button class="btn btn-cancel" onclick="window.cancelMeeting('${docId}')">Cancel</button>
+              </div>
+            </div>
+          `;
+          adminMeetingsList.innerHTML += adminHtml;
+        }
+      });
+
+      meetingsList.innerHTML = upHtml || '<p class="mt-empty">No upcoming meetings right now.</p>';
+      pastMeetingsList.innerHTML = pastHtml || '<p class="mt-empty">No past meetings yet.</p>';
+      updateTile(upcomingMeta, pastCount);
+
+      calculateStreak();
+    });
+  }
+
+  async function calculateStreak() {
+    try {
+      const today = new Date().toISOString().split('T')[0];
+      const q = query(collection(db, "meetings"), orderBy("date", "asc"));
+      const snapshot = await getDocs(q);
+      
+      let streak = 0;
+      let freezes = 0;
+      let freezeProgress = 0; 
+
+      const pastMeetings = [];
+      snapshot.forEach(doc => {
+        if (doc.data().date < today) {
+          pastMeetings.push(doc);
+        }
+      });
+
+      const rsvpPromises = pastMeetings.map(m => getDoc(doc(db, "meetings", m.id, "rsvps", currentUserAdmission)));
+      const rsvpDocs = await Promise.all(rsvpPromises);
+
+      for (let i = 0; i < pastMeetings.length; i++) {
+        const rsvpDoc = rsvpDocs[i];
+        
+        let rsvpStatus = 'None';
+        let attStatus = 'None';
+        
+        if (rsvpDoc.exists()) {
+          const data = rsvpDoc.data();
+          rsvpStatus = data.rsvpStatus || data.status || 'None';
+          attStatus = data.attendanceStatus || 'None';
+        }
+
+        if (attStatus === 'None') continue;
+
+        if (rsvpStatus === 'Present' && attStatus === 'Present') {
+          streak++;
+          freezeProgress++;
+          if (freezeProgress >= 2) {
+            if (freezes < 1) freezes = 1;
+            freezeProgress = 0;
+          }
+        } else {
+          if (freezes > 0) {
+            freezes--;
+            freezeProgress = 0;
+          } else {
+            streak = 0;
+            freezeProgress = 0;
+          }
+        }
+      }
+
+      document.getElementById('streakCount').textContent = streak;
+      document.getElementById('freezeCount').textContent = freezes;
+
+    } catch (err) {
+      console.error("Error calculating streak:", err);
+    }
+  }
+
+  // ==========================================
+  // 4. RSVP
+  // ==========================================
+  const rsvpModal = document.getElementById('rsvpModal');
+
+  window.openRsvpModal = async function(id) {
+    const trigger = (window.event && window.event.currentTarget) || document.activeElement;
+    activeMeetingId = id;
+    const meeting = allMeetings.find(m => m.id === id);
+    if (!meeting) return;
+
+    const dateObj = new Date(meeting.date + 'T' + meeting.time);
+    const formattedDate = dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const timeRange = formatTimeRange(meeting.time, meeting.endTime);
+    
+    document.getElementById('rsvpTheme').innerHTML = meeting.theme;
+    document.getElementById('rsvpDate').textContent = `${formattedDate} at ${timeRange}`;
+    
+    document.getElementById('rsvpStep1').style.display = 'block';
+    document.getElementById('rsvpStep2').style.display = 'none';
+    document.getElementById('rsvpStep3').style.display = 'none';
+    document.getElementById('rsvpAdditional').value = '';
+    
+    try {
+      const rsvpRef = doc(db, "meetings", activeMeetingId, "rsvps", currentUserAdmission);
+      const rsvpSnap = await getDoc(rsvpRef);
+
+      if (rsvpSnap.exists()) {
+        const data = rsvpSnap.data();
+        const status = data.rsvpStatus || data.status;
+        
+        document.getElementById('rsvpStep1').style.display = 'none';
+        document.getElementById('rsvpStep3').style.display = 'block';
+        
+        if (status === "Present") {
+          document.getElementById('rsvpSuccessMsg').innerHTML = `You are marked as <strong>Present</strong>.<br>Food: ${data.food} ${data.additional ? '('+data.additional+')' : ''}`;
+        } else {
+          document.getElementById('rsvpSuccessMsg').innerHTML = `You are marked as <strong>Absent</strong>.`;
+        }
+
+        if (currentUserIsExCom) {
+          document.getElementById('rsvpLockMessage').style.display = 'none';
+          document.getElementById('changeRsvpBtn').style.display = 'inline-block';
+        } else {
+          document.getElementById('rsvpLockMessage').style.display = 'block';
+          document.getElementById('changeRsvpBtn').style.display = 'none';
+        }
+      }
+    } catch (err) {
+      console.error("Error checking RSVP status:", err);
+    }
+    
+    if (window.CardAnim) window.CardAnim.markOrigin(rsvpModal, trigger);
+    rsvpModal.classList.add('open');
+  }
+
+  window.closeRsvpModal = function() { rsvpModal.classList.remove('open'); }
+  
+  window.selectPresent = function() {
+    document.getElementById('rsvpStep1').style.display = 'none';
+    document.getElementById('rsvpStep2').style.display = 'block';
+  }
+
+  window.selectAbsent = async function() {
+    const btn = event.target;
+    const original = btn.textContent;
+    btn.textContent = 'Saving...';
+    btn.disabled = true;
+
+    try {
+      await setDoc(doc(db, "meetings", activeMeetingId, "rsvps", currentUserAdmission), {
+        name: currentUserName,
+        admissionNo: currentUserAdmission,
+        rsvpStatus: "Absent",
+        timestamp: new Date()
+      });
+
+      document.getElementById('rsvpStep1').style.display = 'none';
+      document.getElementById('rsvpStep3').style.display = 'block';
+      document.getElementById('rsvpSuccessMsg').innerHTML = `You are marked as <strong>Absent</strong>.`;
+      
+      if (currentUserIsExCom) {
+        document.getElementById('rsvpLockMessage').style.display = 'none';
+        document.getElementById('changeRsvpBtn').style.display = 'inline-block';
+      }
+      
+    } catch (err) {
+      console.error(err);
+      alert("Could not save RSVP. If you already RSVP'd, contact an ExCom to change it.");
+      btn.textContent = original;
+      btn.disabled = false;
+    }
+  }
+
+  window.submitPresent = async function() {
+    const foodRadio = document.querySelector('input[name="food"]:checked');
+    const food = foodRadio ? foodRadio.value : "Veg";
+    const additional = document.getElementById('rsvpAdditional').value;
+
+    const btn = event.target;
+    const original = btn.textContent;
+    btn.textContent = 'Confirming...';
+    btn.disabled = true;
+
+    try {
+      await setDoc(doc(db, "meetings", activeMeetingId, "rsvps", currentUserAdmission), {
+        name: currentUserName,
+        admissionNo: currentUserAdmission,
+        rsvpStatus: "Present",
+        food: food,
+        additional: additional,
+        timestamp: new Date()
+      });
+
+      document.getElementById('rsvpStep2').style.display = 'none';
+      document.getElementById('rsvpStep3').style.display = 'block';
+      document.getElementById('rsvpSuccessMsg').innerHTML = `You are marked as <strong>Present</strong>.<br>Food: ${food} ${additional ? '('+additional+')' : ''}`;
+      
+      if (currentUserIsExCom) {
+        document.getElementById('rsvpLockMessage').style.display = 'none';
+        document.getElementById('changeRsvpBtn').style.display = 'inline-block';
+      }
+
+    } catch (err) {
+      console.error(err);
+      alert("Could not save RSVP. If you already RSVP'd, contact an ExCom to change it.");
+      btn.textContent = original;
+      btn.disabled = false;
+    }
+  }
+
+  window.changeRsvp = function() {
+    document.getElementById('rsvpStep3').style.display = 'none';
+    document.getElementById('rsvpStep1').style.display = 'block';
+  }
+
+  // ==========================================
+  // 5. ATTENDANCE
+  // ==========================================
+  const attendanceModal = document.getElementById('attendanceModal');
+  const attendanceList = document.getElementById('attendanceList');
+
+  window.openAttendanceModal = async function(id) {
+    const trigger = (window.event && window.event.currentTarget) || document.activeElement;
+    activeAttendanceMeetingId = id;
+    const meeting = allMeetings.find(m => m.id === id);
+    document.getElementById('attendanceMeetingTitle').innerHTML = meeting ? meeting.theme : 'Attendance';
+    attendanceList.innerHTML = '<p style="text-align:center; color:var(--muted); padding: 20px;">Loading students...</p>';
+    
+    if (window.CardAnim) window.CardAnim.markOrigin(attendanceModal, trigger);
+    attendanceModal.classList.add('open');
+
+    try {
+      const rsvpSnapshot = await getDocs(collection(db, "meetings", activeAttendanceMeetingId, "rsvps"));
+      const rsvpData = {};
+      rsvpSnapshot.forEach(doc => {
+        rsvpData[doc.id] = doc.data();
+      });
+
+      attendanceList.innerHTML = '';
+      const sortedGaveliers = [...allGaveliers].sort((a, b) => a.name.localeCompare(b.name));
+
+      sortedGaveliers.forEach(student => {
+        const admNo = student.admissionNo;
+        const rsvp = rsvpData[admNo];
+        
+        let isPresent = false;
+        if (rsvp && rsvp.attendanceStatus) {
+          isPresent = rsvp.attendanceStatus === "Present";
+        } else if (rsvp && rsvp.rsvpStatus === "Present") {
+          isPresent = true;
+        }
+
+        let rsvpText = "(No RSVP)";
+        if (rsvp) {
+          const statusStr = rsvp.rsvpStatus || rsvp.status || "None";
+          rsvpText = `(RSVP: ${statusStr})`;
+        }
+
+        const row = document.createElement('div');
+        row.className = 'att-row';
+        row.innerHTML = `
+          <div>
+            <span class="att-name">${student.name}</span>
+            <span class="att-rsvp">${rsvpText}</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="att-checkbox" data-adm="${admNo}" ${isPresent ? 'checked' : ''}>
+            <span class="slider"></span>
+          </label>
+        `;
+        attendanceList.appendChild(row);
+      });
+
+    } catch (err) {
+      console.error("Error loading attendance:", err);
+      attendanceList.innerHTML = '<p style="text-align:center; color:#ff8a8a; padding: 20px;">Failed to load students.</p>';
+    }
+  }
+
+  window.closeAttendanceModal = function() {
+    attendanceModal.classList.remove('open');
+  }
+
+  window.saveAttendance = async function() {
+    const btn = event.target;
+    const original = btn.textContent;
+    btn.textContent = 'Saving Attendance...';
+    btn.disabled = true;
+
+    try {
+      const batch = writeBatch(db);
+      const checkboxes = attendanceList.querySelectorAll('.att-checkbox');
+      
+      checkboxes.forEach(checkbox => {
+        const admNo = checkbox.getAttribute('data-adm');
+        const isPresent = checkbox.checked;
+        const docRef = doc(db, "meetings", activeAttendanceMeetingId, "rsvps", admNo);
+        const student = allGaveliers.find(s => s.admissionNo === admNo);
+        const name = student ? student.name : "Unknown";
+
+        batch.set(docRef, {
+          name: name,
+          admissionNo: admNo,
+          attendanceStatus: isPresent ? "Present" : "Absent",
+          markedByExCom: true
+        }, { merge: true });
+      });
+
+      await batch.commit();
+      
+      alert("Attendance saved successfully!");
+      closeAttendanceModal();
+      calculateStreak();
+
+    } catch (err) {
+      console.error("Error saving attendance:", err);
+      alert("Failed to save attendance.");
+    } finally {
+      btn.textContent = original;
+      btn.disabled = false;
+    }
+  }
+
+  // ==========================================
+  // 6. EXCOM SCHEDULING & EDITING
+  // ==========================================
+  const meetingModal = document.getElementById('meetingModal');
+  const manageMeetingsModal = document.getElementById('manageMeetingsModal');
+  const scheduleForm = document.getElementById('scheduleForm');
+
+  window.openMeetingModal = function() {
+    editingMeetingId = null;
+    scheduleForm.reset();
+    clearRichEditors();
+
+    document.getElementById('formTitle').textContent = "Schedule a Meeting";
+    document.getElementById('submitBtn').textContent = "Publish Meeting";
+    document.getElementById('cancelEditBtn').style.display = "none";
+
+    if (window.CardAnim) window.CardAnim.markOrigin(meetingModal, document.querySelector('.schedule-card'));
+    meetingModal.classList.add('open');
+  }
+
+  window.closeMeetingModal = function() {
+    meetingModal.classList.remove('open');
+  }
+
+  window.openManageModal = function() {
+    const modal = document.getElementById('manageMeetingsModal');
+    if (window.CardAnim && modal) window.CardAnim.markOrigin(modal, document.querySelector('.manage-card'));
+    if (modal) modal.classList.add('open');
+  }
+
+  window.closeManageModal = function() {
+    const modal = document.getElementById('manageMeetingsModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  if(scheduleForm) {
+    scheduleForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUserIsExCom) return;
+
+      const date = document.getElementById('meetingDate').value;
+      const time = document.getElementById('meetingTime').value;
+      const endTime = document.getElementById('meetingEndTime').value;
+      const theme = document.getElementById('meetingTheme').innerHTML;
+      const about = document.getElementById('meetingAbout').innerHTML;
+      const rules = document.getElementById('meetingRules').innerHTML;
+      
+      const flyers = Array.from(document.querySelectorAll('.flyer-input')).map(i => i.value.trim()).filter(v => v);
+      const agendas = Array.from(document.querySelectorAll('.agenda-input')).map(i => i.value.trim()).filter(v => v);
+
+      if (!endTime || endTime <= time) {
+        alert("End time must be after the start time.");
+        return;
+      }
+      if (!theme || theme === '<br>') {
+        alert("Please enter a theme.");
+        return;
+      }
+
+      try {
+        const meetingData = { date, time, endTime, theme, about, rules, flyers, agendas };
+
+        if (editingMeetingId) {
+          await updateDoc(doc(db, "meetings", editingMeetingId), meetingData);
+          alert("Meeting updated successfully!");
+          cancelEditMode();
+        } else {
+          meetingData.createdBy = auth.currentUser.email;
+          await addDoc(collection(db, "meetings"), meetingData);
+          alert("Meeting scheduled successfully!");
+          closeMeetingModal();
+          switchTab('overview');
+        }
+      } catch (err) {
+        console.error("Error saving meeting:", err);
+        alert("Failed to save meeting.");
+      }
+    });
+  }
+
+  window.editMeeting = function(id) {
+    if (!currentUserIsExCom) return;
+    
+    const meeting = allMeetings.find(m => m.id === id);
+    if (!meeting) return;
+
+    editingMeetingId = id;
+    
+    document.getElementById('meetingDate').value = meeting.date;
+    document.getElementById('meetingTime').value = meeting.time;
+    document.getElementById('meetingEndTime').value = meeting.endTime || '';
+    document.getElementById('meetingTheme').innerHTML = meeting.theme;
+    document.getElementById('meetingAbout').innerHTML = meeting.about;
+    document.getElementById('meetingRules').innerHTML = meeting.rules;
+
+    // Reset and populate flyers
+    const flyerContainer = document.getElementById('flyerContainer');
+    flyerContainer.innerHTML = '';
+    if (meeting.flyers && meeting.flyers.length > 0) {
+      meeting.flyers.forEach((url, index) => {
+        const div = document.createElement('div');
+        div.className = 'image-input-group';
+        div.innerHTML = `
+          <input type="url" class="flyer-input" value="${url}" placeholder="https://example.com/flyer.jpg">
+          <button type="button" class="remove-img-btn" onclick="this.parentElement.remove()">✕</button>
+        `;
+        flyerContainer.appendChild(div);
+      });
+    } else {
+      addFlyerInput(); // Add one empty one if none exist
+    }
+
+    // Reset and populate agendas
+    const agendaContainer = document.getElementById('agendaContainer');
+    agendaContainer.innerHTML = '';
+    if (meeting.agendas && meeting.agendas.length > 0) {
+      meeting.agendas.forEach((url, index) => {
+        const div = document.createElement('div');
+        div.className = 'image-input-group';
+        div.innerHTML = `
+          <input type="url" class="agenda-input" value="${url}" placeholder="https://example.com/agenda.jpg">
+          <button type="button" class="remove-img-btn" onclick="this.parentElement.remove()">✕</button>
+        `;
+        agendaContainer.appendChild(div);
+      });
+    } else {
+      addAgendaInput(); // Add one empty one if none exist
+    }
+
+    document.getElementById('formTitle').textContent = "Edit Meeting";
+    document.getElementById('submitBtn').textContent = "Save Changes";
+    document.getElementById('cancelEditBtn').style.display = "block";
+    
+    closeManageModal();
+    meetingModal.classList.add('open');
+  };
+
+  window.cancelEditMode = function() {
+    editingMeetingId = null;
+    document.getElementById('scheduleForm').reset();
+    clearRichEditors();
+    closeMeetingModal();
+  };
+
+  function clearRichEditors() {
+    document.getElementById('meetingTheme').innerHTML = '';
+    document.getElementById('meetingAbout').innerHTML = '';
+    document.getElementById('meetingRules').innerHTML = '';
+    
+    // Reset dynamic inputs to one blank field
+    document.getElementById('flyerContainer').innerHTML = `
+      <div class="image-input-group">
+        <input type="url" class="flyer-input" placeholder="https://example.com/flyer.jpg">
+      </div>
+    `;
+    document.getElementById('agendaContainer').innerHTML = `
+      <div class="image-input-group">
+        <input type="url" class="agenda-input" placeholder="https://example.com/agenda.jpg">
+      </div>
+    `;
+  }
+
+  window.cancelMeeting = async (docId) => {
+    if (!currentUserIsExCom) return;
+    if (confirm("Are you sure you want to cancel this meeting?")) {
+      try {
+        await deleteDoc(doc(db, "meetings", docId));
+      } catch (err) {
+        console.error("Error cancelling meeting:", err);
+        alert("Failed to cancel meeting.");
+      }
+    }
+  };
+
+  // ==========================================
+  // 7. MEDIA UPLOAD & FEED
+  // ==========================================
+  const mediaUploadModal = document.getElementById('mediaUploadModal');
+  const mediaUploadForm = document.getElementById('mediaUploadForm');
+
+  window.openMediaUploadModal = function() {
+    mediaUploadForm.reset();
+    if (window.CardAnim) window.CardAnim.markOrigin(mediaUploadModal, document.querySelector('.media-card-action'));
+    mediaUploadModal.classList.add('open');
+  }
+
+  window.closeMediaUploadModal = function() {
+    mediaUploadModal.classList.remove('open');
+  }
+
+  if (mediaUploadForm) {
+    mediaUploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUserIsExCom) return;
+
+      const type = document.getElementById('mediaType').value;
+      const title = document.getElementById('mediaTitle').value.trim();
+      const description = document.getElementById('mediaDescription').value.trim();
+      const url = document.getElementById('mediaUrl').value.trim();
+      const thumbnailUrl = document.getElementById('mediaThumb').value.trim();
+      const qualities = document.getElementById('mediaQualities').value.split('\n')
+        .map((line) => line.trim().match(/^(\S{1,20})\s+(https:\/\/\S+)$/)).filter(Boolean)
+        .map((m) => ({ label: m[1], url: m[2] }));
+
+      if (!title || !description) {
+        alert("Please fill in the title and description.");
+        return;
+      }
+
+      const submit = mediaUploadForm.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      submit.textContent = 'Publishing…';
+      try {
+        await media.publish({ type, title, description, url, thumbnailUrl, qualities });
+        closeMediaUploadModal();
+        switchTab('media');
+      } catch (err) {
+        console.error("Error uploading media:", err);
+        alert("Failed to publish: " + err.message);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Publish Post';
+      }
+    });
+  }
+
+  // ==========================================
+  // 8. SUPPORT TICKETS & CHAT
+  // ==========================================
+  const supportModal = document.getElementById('supportModal');
+  const closeTicketModal = document.getElementById('closeTicketModal');
+  
+  // Profanity List
+  const swearWords = [
+    'fuck', 'shit', 'bitch', 'asshole', 'cunt', 'dick', 'pussy', 'bastard', 'slut', 'whore', 
+    'fag', 'nigger', 'nigga', 'retard', 'motherfucker', 'cock', 'twat', 'wanker', 'bollocks',
+    'prick', 'douche', 'dickhead', 'shithead', 'bullshit', 'horseshit', 'jackass', 'dumbass'
+  ];
+  const profanityRegex = new RegExp(`\\b(${swearWords.join('|')})\\b`, 'i');
+
+  function loadTickets() {
+    let q;
+    if (currentUserIsExCom) {
+      q = query(collection(db, "tickets"), orderBy("lastUpdated", "desc"));
+    } else {
+      q = query(collection(db, "tickets"), where("studentAdmissionNo", "==", currentUserAdmission));
+    }
+    
+    onSnapshot(q, (snapshot) => {
+      allTickets = [];
+      snapshot.forEach(d => allTickets.push({ id: d.id, ...d.data() }));
+      
+      if (!currentUserIsExCom) {
+        allTickets.sort((a, b) => {
+          const timeA = a.lastUpdated?.toMillis() || 0;
+          const timeB = b.lastUpdated?.toMillis() || 0;
+          return timeB - timeA;
+        });
+      }
+      
+      if (supportModal.classList.contains('open') && !document.getElementById('supportListView').classList.contains('hidden')) {
+        renderTicketList();
+      }
+    });
+  }
+
+  window.openStudentSupportModal = function() {
+    document.getElementById('supportTitle').textContent = "My Requests";
+    document.getElementById('supportSubtitle').textContent = "View your tickets or raise a new one.";
+    document.getElementById('newTicketBtn').style.display = "block";
+    
+    switchTicketTab('active');
+    showSupportView('list');
+    if (window.CardAnim) window.CardAnim.markOrigin(supportModal, document.getElementById('studentSupportCard'));
+    supportModal.classList.add('open');
+  };
+
+  window.openExComSupportModal = function() {
+    document.getElementById('supportTitle').textContent = "Student Support Inbox";
+    document.getElementById('supportSubtitle').textContent = "Reply to complaints and requests.";
+    document.getElementById('newTicketBtn').style.display = "none";
+    
+    switchTicketTab('active');
+    showSupportView('list');
+    if (window.CardAnim) window.CardAnim.markOrigin(supportModal, document.querySelector('#view-excoms .support-card'));
+    supportModal.classList.add('open');
+  };
+
+  window.closeSupportModal = function() {
+    supportModal.classList.remove('open');
+    if (unsubscribeMessages) {
+      unsubscribeMessages();
+      unsubscribeMessages = null;
+    }
+    activeTicketId = null;
+  }
+
+  window.switchTicketTab = function(tab) {
+    currentTicketFilter = tab;
+    document.getElementById('tabActive').classList.toggle('active', tab === 'active');
+    document.getElementById('tabPast').classList.toggle('active', tab === 'past');
+    renderTicketList();
+  }
+
+  function showSupportView(viewName) {
+    document.getElementById('supportListView').classList.add('hidden');
+    document.getElementById('supportCreateView').classList.add('hidden');
+    document.getElementById('supportChatView').classList.add('hidden');
+
+    const target = document.getElementById(`support${viewName.charAt(0).toUpperCase() + viewName.slice(1)}View`);
+    target.classList.remove('hidden');
+    target.classList.remove('fade-in');
+    void target.offsetWidth;
+    target.classList.add('fade-in');
+  }
+
+  window.showCreateTicketView = function() {
+    document.getElementById('ticketSubject').value = '';
+    document.getElementById('ticketMessage').value = '';
+    showSupportView('create');
+  }
+
+  window.backToTicketList = function() {
+    if (unsubscribeMessages) {
+      unsubscribeMessages();
+      unsubscribeMessages = null;
+    }
+    activeTicketId = null;
+    renderTicketList();
+    showSupportView('list');
+  }
+
+  function renderTicketList() {
+    const list = document.getElementById('ticketList');
+    list.innerHTML = '';
+    
+    const filtered = allTickets.filter(t => {
+      if (currentTicketFilter === 'active') return t.status === 'Open';
+      return t.status === 'Closed';
+    });
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<p style="color:var(--muted); text-align:center; padding:20px;">No ${currentTicketFilter} requests found.</p>`;
+      return;
+    }
+
+    filtered.forEach(ticket => {
+      const div = document.createElement('div');
+      div.className = 'ticket-item';
+      div.onclick = () => openChatView(ticket.id);
+      
+      const date = ticket.lastUpdated ? new Date(ticket.lastUpdated.toDate()).toLocaleDateString() : 'Just now';
+      
+      div.innerHTML = `
+        <h4>${ticket.subject}</h4>
+        <p>${currentUserIsExCom ? 'From: ' + ticket.studentName : 'Updated: ' + date}</p>
+        <div class="ticket-status ${ticket.status === 'Open' ? 'open' : 'closed'}">${ticket.status}</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  window.submitTicket = async function() {
+    const subject = document.getElementById('ticketSubject').value.trim();
+    const message = document.getElementById('ticketMessage').value.trim();
+    
+    if (!subject || !message) {
+      alert("Please fill in both the subject and the message.");
+      return;
+    }
+
+    if (profanityRegex.test(subject) || profanityRegex.test(message)) {
+      triggerProfanityAlert();
+      return;
+    }
+
+    try {
+      const ticketRef = await addDoc(collection(db, "tickets"), {
+        studentName: currentUserName,
+        studentAdmissionNo: currentUserAdmission,
+        subject: subject,
+        status: 'Open',
+        lastUpdated: serverTimestamp()
+      });
+
+      await addDoc(collection(db, "tickets", ticketRef.id, "messages"), {
+        senderAdmissionNo: currentUserAdmission,
+        senderName: currentUserName,
+        text: message,
+        timestamp: serverTimestamp()
+      });
+
+      await updateDoc(ticketRef, { lastUpdated: serverTimestamp() });
+
+      switchTicketTab('active');
+      backToTicketList();
+    } catch (err) {
+      console.error("Error creating ticket:", err);
+      alert("Failed to submit request. Please try again.");
+    }
+  }
+
+  window.openChatView = function(ticketId) {
+    activeTicketId = ticketId;
+    const ticket = allTickets.find(t => t.id === ticketId);
+    if (!ticket) return;
+
+    document.getElementById('chatSubject').textContent = ticket.subject;
+    document.getElementById('chatStatus').textContent = 
+      currentUserIsExCom ? `From: ${ticket.studentName} (${ticket.studentAdmissionNo})` : `Status: ${ticket.status}`;
+    
+    const closeBtn = document.getElementById('closeTicketBtn');
+    if (currentUserIsExCom && ticket.status === 'Open') {
+      closeBtn.style.display = 'block';
+    } else {
+      closeBtn.style.display = 'none';
+    }
+
+    document.getElementById('chatInput').value = '';
+    showSupportView('chat');
+
+    const chatContainer = document.getElementById('chatContainer');
+    chatContainer.innerHTML = '<p style="text-align:center; color:var(--muted); font-size:0.8rem;">Loading messages...</p>';
+
+    if (unsubscribeMessages) unsubscribeMessages();
+
+    const q = query(collection(db, "tickets", ticketId, "messages"), orderBy("timestamp", "asc"));
+    unsubscribeMessages = onSnapshot(q, (snapshot) => {
+      chatContainer.innerHTML = '';
+      
+      if (snapshot.empty) {
+        chatContainer.innerHTML = '<p style="text-align:center; color:var(--muted); font-size:0.8rem;">No messages yet.</p>';
+        return;
+      }
+
+      snapshot.forEach(doc => {
+        const msg = doc.data();
+        const isMine = msg.senderAdmissionNo === currentUserAdmission;
+        
+        const bubble = document.createElement('div');
+        
+        if (msg.senderAdmissionNo === 'SYSTEM') {
+          bubble.className = 'chat-bubble theirs';
+          bubble.style.background = 'rgba(var(--wc),0.1)';
+          bubble.style.textAlign = 'center';
+          bubble.style.maxWidth = '100%';
+          bubble.style.alignSelf = 'center';
+          bubble.innerHTML = `<em>${msg.text}</em>`;
+        } else {
+          bubble.className = `chat-bubble ${isMine ? 'mine' : 'theirs'}`;
+          if (!isMine) {
+            bubble.innerHTML = `<span class="chat-name">${msg.senderName}</span>${msg.text}`;
+          } else {
+            bubble.textContent = msg.text;
+          }
+        }
+        
+        chatContainer.appendChild(bubble);
+      });
+      
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+  }
+
+  window.sendChatMessage = async function() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text || !activeTicketId) return;
+
+    if (profanityRegex.test(text)) {
+      triggerProfanityAlert();
+      return;
+    }
+
+    input.value = '';
+
+    try {
+      await addDoc(collection(db, "tickets", activeTicketId, "messages"), {
+        senderAdmissionNo: currentUserAdmission,
+        senderName: currentUserName,
+        text: text,
+        timestamp: serverTimestamp()
+      });
+
+      await updateDoc(doc(db, "tickets", activeTicketId), {
+        lastUpdated: serverTimestamp()
+      });
+
+    } catch (err) {
+      console.error("Error sending message:", err);
+      alert("Failed to send message.");
+    }
+  }
+
+  window.handleChatKeyPress = function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      sendChatMessage();
+    }
+  }
+
+  window.openCloseTicketModal = function() {
+    document.getElementById('resolutionText').value = '';
+    if (window.CardAnim) window.CardAnim.markOrigin(closeTicketModal, document.getElementById('closeTicketBtn'));
+    closeTicketModal.classList.add('open');
+  }
+
+  window.closeCloseTicketModal = function() {
+    closeTicketModal.classList.remove('open');
+  }
+
+  window.submitCloseTicket = async function() {
+    const resolution = document.getElementById('resolutionText').value.trim();
+    if (!resolution) {
+      alert("Please enter a brief explanation of what you did.");
+      return;
+    }
+
+    try {
+      await updateDoc(doc(db, "tickets", activeTicketId), {
+        status: 'Closed',
+        resolution: resolution,
+        lastUpdated: serverTimestamp()
+      });
+
+      await addDoc(collection(db, "tickets", activeTicketId, "messages"), {
+        senderAdmissionNo: 'SYSTEM',
+        senderName: 'System',
+        text: `Request closed by ExCom. Resolution: ${resolution}`,
+        timestamp: serverTimestamp()
+      });
+
+      closeCloseTicketModal();
+      switchTicketTab('past');
+      backToTicketList();
+    } catch (err) {
+      console.error("Error closing ticket:", err);
+      alert("Failed to close request.");
+    }
+  }
+
+  function triggerProfanityAlert() {
+    const flash = document.getElementById('redFlash');
+    flash.classList.remove('active');
+    void flash.offsetWidth;
+    flash.classList.add('active');
+    
+    setTimeout(() => {
+      alert("Please use appropriate language.");
+    }, 100);
+  }
+
+  // ==========================================
+  // 9. STREAK CALENDAR MODAL
+  // ==========================================
+  const streakModal = document.getElementById('streakModal');
+  let meetingHistory = {};
+  let calMonth = new Date().getMonth();
+  let calYear = new Date().getFullYear();
+
+  window.openStreakModal = async function() {
+    if (streakModal.classList.contains('open')) return;
+    if (!currentUserAdmission) return;
+
+    const triggerCard = document.querySelector('.streak-card');
+    meetingHistory = await buildMeetingHistory();
+    
+    const dates = Object.keys(meetingHistory).sort();
+    if (dates.length > 0) {
+      const latest = new Date(dates[dates.length - 1]);
+      calMonth = latest.getMonth();
+      calYear = latest.getFullYear();
+    } else {
+      const now = new Date();
+      calMonth = now.getMonth();
+      calYear = now.getFullYear();
+    }
+    
+    document.getElementById('streakCalView').classList.remove('hidden');
+    document.getElementById('streakDetailView').classList.add('hidden');
+    
+    renderCalendar(false);
+
+    if (window.CardAnim) window.CardAnim.markOrigin(streakModal, triggerCard);
+    streakModal.classList.add('open');
+  }
+
+  window.closeStreakModal = function() {
+    streakModal.classList.remove('open');
+  }
+
+  async function buildMeetingHistory() {
+    const today = new Date().toISOString().split('T')[0];
+    const snap = await getDocs(query(collection(db, "meetings"), orderBy("date", "asc")));
+    
+    const past = [];
+    snap.forEach(d => {
+      if (d.data().date < today) past.push(d);
+    });
+    
+    const rsvps = await Promise.all(
+      past.map(m => getDoc(doc(db, "meetings", m.id, "rsvps", currentUserAdmission)))
+    );
+    
+    const map = {};
+    past.forEach((m, i) => {
+      const data = m.data();
+      const rs = rsvps[i];
+      const rsvpData = rs.exists() ? rs.data() : null;
+      
+      const rsvpStatus = rsvpData?.rsvpStatus || rsvpData?.status || 'None';
+      const attStatus = rsvpData?.attendanceStatus || 'None';
+      
+      let status;
+      if (attStatus === 'None') status = 'unmarked';
+      else if (rsvpStatus === 'Present' && attStatus === 'Present') status = 'present';
+      else status = 'absent';
+      
+      map[data.date] = { status, meeting: data, meetingId: m.id, rsvp: rsvpData };
+    });
+    
+    return map;
+  }
+
+  function renderCalendar(animate = true) {
+    const firstDay = new Date(calYear, calMonth, 1);
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const startWeekday = firstDay.getDay();
+    
+    document.getElementById('calMonthLabel').textContent = 
+      firstDay.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    
+    const now = new Date();
+    const isAtCurrent = (calYear > now.getFullYear()) || 
+      (calYear === now.getFullYear() && calMonth >= now.getMonth());
+    document.getElementById('calNextBtn').disabled = isAtCurrent;
+    
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+    
+    for (let i = 0; i < startWeekday; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell empty';
+      grid.appendChild(cell);
+    }
+    
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const entry = meetingHistory[dateStr];
+      
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell';
+      
+      const num = document.createElement('span');
+      num.className = 'cal-day-num';
+      num.textContent = d;
+      
+      if (entry) {
+        cell.classList.add('has-meeting', entry.status);
+        cell.onclick = () => showMeetingDetail(dateStr);
+      }
+      
+      cell.appendChild(num);
+      grid.appendChild(cell);
+    }
+    
+    if (animate) {
+      grid.classList.remove('fade-in');
+      void grid.offsetWidth;
+      grid.classList.add('fade-in');
+    }
+  }
+
+  window.changeMonth = function(delta) {
+    calMonth += delta;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar(true);
+  }
+
+  window.showMeetingDetail = function(dateStr) {
+    const entry = meetingHistory[dateStr];
+    if (!entry) return;
+    
+    const m = entry.meeting;
+    const statusEl = document.getElementById('detailStatus');
+    
+    statusEl.className = 'streak-detail-status ' + entry.status;
+    statusEl.textContent = 
+      entry.status === 'present' ? '✓ Attended' :
+      entry.status === 'absent' ? '✕ Missed' : 'Pending';
+    
+    document.getElementById('detailTheme').innerHTML = m.theme;
+    
+    const dateObj = new Date(m.date + 'T' + m.time);
+    const dateText = dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    const timeText = formatTimeRange(m.time, m.endTime);
+    document.getElementById('detailDate').textContent = `${dateText} at ${timeText}`;
+    
+    document.getElementById('detailAbout').innerHTML = m.about || 'No description provided.';
+    document.getElementById('detailRules').innerHTML = m.rules || 'No rules listed.';
+    
+    // Render Gallery for Detail View
+    const flyersSection = document.getElementById('detailFlyersSection');
+    const agendasSection = document.getElementById('detailAgendasSection');
+    const flyersDiv = document.getElementById('detailFlyers');
+    const agendasDiv = document.getElementById('detailAgendas');
+    
+    if (m.flyers && m.flyers.length > 0) {
+      flyersSection.style.display = 'block';
+      flyersDiv.innerHTML = m.flyers.map(url => `<img src="${url}" onclick="event.stopPropagation(); openImageModal('${url}')">`).join('');
+    } else {
+      flyersSection.style.display = 'none';
+    }
+    
+    if (m.agendas && m.agendas.length > 0) {
+      agendasSection.style.display = 'block';
+      agendasDiv.innerHTML = m.agendas.map(url => `<img src="${url}" onclick="event.stopPropagation(); openImageModal('${url}')">`).join('');
+    } else {
+      agendasSection.style.display = 'none';
+    }
+    
+    document.getElementById('streakCalView').classList.add('hidden');
+    const detail = document.getElementById('streakDetailView');
+    detail.classList.remove('hidden');
+    detail.classList.remove('fade-in');
+    void detail.offsetWidth;
+    detail.classList.add('fade-in');
+  }
+
+  window.backToCalendar = function() {
+    document.getElementById('streakDetailView').classList.add('hidden');
+    const cal = document.getElementById('streakCalView');
+    cal.classList.remove('hidden');
+    cal.classList.remove('fade-in');
+    void cal.offsetWidth;
+    cal.classList.add('fade-in');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (document.getElementById('imageModal').classList.contains('open')) {
+      closeImageModal();
+    } else if (closeTicketModal.classList.contains('open')) {
+      closeCloseTicketModal();
+    } else if (rsvpModal.classList.contains('open')) {
+      closeRsvpModal();
+    } else if (attendanceModal.classList.contains('open')) {
+      closeAttendanceModal();
+    } else if (meetingsModal.classList.contains('open')) {
+      closeMeetingsModal();
+    } else if (streakModal.classList.contains('open')) {
+      closeStreakModal();
+    } else if (meetingModal.classList.contains('open')) {
+      closeMeetingModal();
+    } else if (supportModal.classList.contains('open')) {
+      closeSupportModal();
+    } else if (manageMeetingsModal.classList.contains('open')) {
+      closeManageModal();
+    } else if (mediaUploadModal.classList.contains('open')) {
+      closeMediaUploadModal();
+    }
+  });
+
+  // ==========================================
+  // 10. LOGOUT
+  // ==========================================
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    signOut(auth).then(() => {
+      window.location.href = '/';
+    }).catch((error) => {
+      console.error("Logout error:", error);
+    });
+  });
+</script>
+
+</body>
+</html>
