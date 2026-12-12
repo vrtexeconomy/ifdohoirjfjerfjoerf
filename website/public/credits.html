@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Credits — Pearl Gavel Club</title>
+<script>try{var d=document.documentElement,s=localStorage,th=s.getItem('pgc-theme')||'dark';d.dataset.theme=th;var z=s.getItem('pgc-size');if(z&&z!=='md')d.dataset.size=z;if(s.getItem('pgc-motion')==='reduced')d.dataset.motion='reduced';if(th==='light'){d.style.setProperty('--bg','#eaf3fe')}else if(th==='glass'){var g=JSON.parse(s.getItem('pgc-lg')||'{}')||{},lb=g.preset==='lightblue',tr=Math.min(100,Math.max(0,g.transparency==null?100:+g.transparency)),ta=Math.min(100,Math.max(0,g.tintAmt==null?22:+g.tintAmt))/100,cl=tr/100,so=1-cl,fr=Math.round(Math.pow(so,1.45)*280)/10,dp=lb?[26,92,160]:[2,28,78],st=d.style;d.dataset.glassTone=lb?'light':'dark';st.setProperty('--bg',lb?'#0f6aa8':'#012b46');st.setProperty('--lg-tint',lb?'111,191,255':'31,95,174');st.setProperty('--lg-deep',dp.map(function(v){return Math.round(v*(.25+.75*ta))}).join(','));st.setProperty('--lg-body','240,248,255');st.setProperty('--lg-tint-a',(ta*(.14+so*.24)).toFixed(3));st.setProperty('--lg-tint-k',ta.toFixed(3));st.setProperty('--lg-body-a',(.01+so*.07).toFixed(3));st.setProperty('--lg-nav-a',(.04+so*.10).toFixed(3));st.setProperty('--lg-blur',fr+'px');st.setProperty('--lg-blur-nav',Math.round((fr*1.1+5.5)*10)/10+'px');st.setProperty('--lg-sat',(1.48+so*.37).toFixed(2));st.setProperty('--lg-bri',(1.01+so*.05).toFixed(2));st.setProperty('--lg-edge',(.08+cl*.12).toFixed(3));st.setProperty('--lg-milk',(Math.pow(so,1.2)*.19).toFixed(3));st.setProperty('--lg-rim',(.64+so*.30).toFixed(3));st.setProperty('--lg-glow',g.glow===false||g.glow==='false'||g.glow===0?'0':'1')}}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script src="/loader.js"></script>
+<meta name="description" content="Credits and contributors behind the Pearl Gavel Club platform." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#014165;
+  --panel:#023a56;
+  --panel-deep:#012e45;
+  --panel-soft:#03455f;
+  --ink:#eaf6fb;
+  --muted:#9cc3d7;
+  --brd:rgba(255,255,255,.09);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --maxw:1180px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  background-color:var(--bg);
+}
+
+body{
+  margin:0;
+  background-color:var(--bg);
+  color:var(--ink);
+  font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:300;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+::selection{background:rgba(120,225,255,.32);color:var(--strong)}
+
+/* ============================================================
+   PAGE WRAPPER & BACKGROUND
+   ============================================================ */
+.page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(900px 640px at 8% -12%, #06658f 0%, rgba(6,101,143,0) 62%),
+    radial-gradient(780px 620px at 97% -2%, #01787e 0%, rgba(1,120,126,0) 58%),
+    radial-gradient(1100px 820px at 50% 118%, var(--bg-deep) 0%, rgba(1,42,65,0) 66%);
+}
+
+.glow{
+  position:absolute;
+  width:90vw;
+  height:90vw;
+  max-width:900px;
+  max-height:900px;
+  left:-20vw;
+  top:-20vw;
+  background:radial-gradient(circle at center, rgba(40,175,230,.35), rgba(40,175,230,0) 62%);
+  animation:drift 34s ease-in-out infinite alternate;
+}
+
+@keyframes drift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(12vw,9vh,0)}
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  padding:16px clamp(14px,4vw,40px);
+  animation:navIn .8s var(--ease) both .1s;
+}
+@keyframes navIn{
+  from{opacity:0;transform:translate3d(0,-20px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+.nav-inner{
+  position:relative;
+  max-width:var(--maxw);
+  margin:0 auto;
+  display:flex;align-items:center;gap:clamp(14px,3vw,34px);
+  padding:9px 10px 9px 18px;
+  border-radius:100px;
+  background:var(--panel-deep);
+  border:1px solid rgba(var(--wc),.07);
+  transition:border-color .4s var(--ease);
+}
+
+.nav-inner::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  z-index: -1;
+  box-shadow: 0 14px 40px rgba(0,10,20,.6);
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+  pointer-events: none;
+}
+
+.nav.scrolled .nav-inner { border-color: rgba(var(--wc),.12); }
+.nav.scrolled .nav-inner::after { opacity: 1; }
+
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(140,225,255,.3);
+}
+
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text strong{font-size:.92rem;font-weight:600;letter-spacing:.22em}
+.brand-text span{
+  font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--muted);font-weight:400;
+}
+
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);margin-left:auto}
+.nav-links a{
+  font-size:.87rem;letter-spacing:.03em;color:rgba(var(--inkc),.75);
+  position:relative;padding:6px 0;
+  transition:color .3s var(--ease);
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;
+  width:100%;height:1px;background:linear-gradient(90deg,var(--accent),#8ef0d8);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .4s var(--ease);
+}
+.nav-links a:hover{color:var(--strong)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ============================================================
+   BUTTONS & LAYOUT
+   ============================================================ */
+.btn{
+  position:relative;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 26px;border-radius:100px;
+  font-size:.92rem;font-weight:500;letter-spacing:.015em;
+  cursor:pointer;overflow:hidden;white-space:nowrap;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease),
+             background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+}
+.btn:hover{transform:translate3d(0,-2px,0)}
+.btn:active{transform:translate3d(0,0,0) scale(.985)}
+
+.btn-login{
+  padding:11px 22px;
+  background:linear-gradient(180deg,#ffffff,#ddf1fa);
+  color:var(--on-accent);font-weight:600;font-size:.87rem;
+  box-shadow:0 8px 20px -12px rgba(120,220,255,.7);
+  margin-left:6px;
+}
+
+.btn-nav{
+  padding:9px 18px;
+  border-radius:100px;
+  background:rgba(var(--wc),.07);
+  border:1px solid rgba(var(--wc),.12);
+  color:var(--ink);
+  font-size:.84rem;
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .3s var(--ease), background-color .3s var(--ease), border-color .3s var(--ease);
+}
+.btn-nav:hover{
+  transform:translate3d(0,-1px,0);
+  background:rgba(var(--wc),.12);
+  border-color:rgba(var(--wc),.22);
+}
+
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding-inline:clamp(16px,4vw,40px);
+}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 15px 7px 12px;border-radius:100px;
+  background:var(--panel-deep);
+  border:1px solid rgba(var(--wc),.09);
+  font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(var(--inkc),.85);font-weight:400;
+}
+.eyebrow .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--accent2);
+  box-shadow:0 0 8px rgba(127,232,207,.9);
+  animation:blink 2.8s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.page-header {
+  padding-top: clamp(132px, 18vh, 184px);
+  padding-bottom: clamp(28px, 4vh, 44px);
+  text-align: center;
+}
+.page-header h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -.03em;
+  margin: 18px 0 14px;
+}
+.page-header p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: rgba(var(--inkc),.76);
+  font-size: clamp(.98rem, 1.2vw, 1.12rem);
+}
+
+/* ============================================================
+   CREDIT CRAWL STAGE
+   ============================================================ */
+.credits-wrap{
+  max-width: 820px;
+  margin: 0 auto;
+  padding-bottom: clamp(26px, 5vh, 52px);
+}
+
+.credit-stage{
+  position: relative;
+  height: clamp(440px, 64vh, 620px);
+  border-radius: 28px;
+  background: var(--panel);
+  border: 1px solid var(--brd);
+  overflow: hidden;
+  box-shadow: 0 28px 60px -28px rgba(0,8,20,.6);
+}
+
+.crawl-viewport{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0 clamp(20px, 5vw, 56px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%);
+}
+
+.crawl-track{
+  will-change: transform;
+  text-align: center;
+  padding-bottom: 40px;
+}
+
+.crawl-head{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+.crawl-crest{
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 26px rgba(127,224,245,.28);
+  border: 1px solid rgba(var(--wc),.16);
+}
+.crawl-club{
+  font-size: .78rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+.crawl-title{
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(2.1rem, 4vw, 2.9rem);
+  font-weight: 400;
+  color: var(--strong);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.crawl-block{
+  margin: 0 auto 48px;
+  max-width: 600px;
+}
+.crawl-label{
+  font-size: .72rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.crawl-note{
+  margin: 0 auto 22px;
+  max-width: 48ch;
+  color: rgba(var(--inkc),.78);
+  font-size: .98rem;
+  line-height: 1.7;
+}
+
+.contributors-list{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.contributor-row{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px 14px 16px;
+  min-width: min(100%, 340px);
+  border-radius: 20px;
+  background: rgba(var(--wc),.04);
+  border: 1px solid rgba(var(--wc),.09);
+  text-align: left;
+}
+.contributor-pic{
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(var(--wc),.18);
+  background: var(--panel-deep);
+}
+.contributor-meta{
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.contributor-name{
+  font-size: 1.14rem;
+  font-weight: 500;
+  color: var(--strong);
+  line-height: 1.25;
+}
+.contributor-sub{
+  font-size: .82rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+.crawl-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 26px;
+  text-align: left;
+  margin-top: 12px;
+}
+.crawl-role{
+  text-align: right;
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-self: center;
+}
+.crawl-person{
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--strong);
+  align-self: center;
+}
+
+.crawl-divider{
+  width: 64px;
+  height: 1px;
+  margin: 0 auto 42px;
+  background: linear-gradient(90deg, transparent, rgba(var(--wc),.28), transparent);
+}
+
+.crawl-closing{
+  padding-top: 8px;
+}
+.crawl-closing h3{
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.75rem;
+  color: var(--strong);
+  margin: 0 0 8px;
+}
+.crawl-closing p{
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.crawl-controls{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  border-top:1px solid rgba(var(--wc),.07);
+  padding:38px clamp(16px,4vw,40px) 52px;
+  margin-top:clamp(24px,4vh,48px);
+}
+.foot-inner{
+  max-width:var(--maxw);margin:0 auto;
+  display:flex;flex-wrap:wrap;gap:20px;
+  justify-content:space-between;align-items:center;
+  font-size:.86rem;color:rgba(157,194,214,.85);
+}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{transition:color .3s var(--ease)}
+.foot-links a:hover{color:var(--strong)}
+
+/* ============================================================
+   RESPONSIVE & REDUCED MOTION
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
+
+@media (max-width: 640px) {
+  .crawl-grid { grid-template-columns: 1fr; gap: 2px; text-align: center; }
+  .crawl-role { text-align: center; margin-top: 10px; }
+  .contributor-row { width: 100%; }
+}
+
+html[data-motion=reduced] .crawl-viewport {
+  overflow-y: auto;
+  padding-block: 36px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-motion=reduced] .crawl-controls { display: none; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  html{scroll-behavior:auto}
+  .reveal{opacity:1 !important;transform:none !important}
+  .glow{animation:none}
+  .crawl-viewport {
+    overflow-y: auto;
+    padding-block: 36px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .crawl-controls { display: none; }
+}
+</style>
+<link rel="stylesheet" href="/nav-mobile.css">
+<link rel="stylesheet" href="/theme.css">
+<script src="/nav-mobile.js" defer></script>
+<script src="/nav-pill.js" defer></script>
+<script src="/liquid.js" defer></script>
+<script src="/theme.js?v=20261211" defer></script>
+<script src="/snow.js?v=20261211" defer></script>
+<script src="/fireworks.js?v=20261211" defer></script>
+</head>
+
+<body>
+
+<div class="page">
+  <div class="bg" aria-hidden="true">
+    <div class="glow"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand" aria-label="Pearl Gavel Club home">
+        <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Pearl Gavel Club Logo" class="brand-logo">
+        <span class="brand-text">
+          <strong>PEARL</strong>
+          <span>Gavel Club</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#about">About</a>
+        <a href="/#program">Program</a>
+        <a href="/#excoms">ExComs</a>
+        <a href="/#stats">Community</a>
+      </nav>
+
+      <a href="/" class="btn btn-login" style="text-decoration:none;">
+        <span class="hide-xs">Back to&nbsp;</span>Home
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header wrap">
+      <div class="reveal">
+        <span class="eyebrow"><i class="dot"></i> Credits</span>
+        <h1>Made by the<br><span class="serif" style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;background:linear-gradient(115deg,#ffffff 0%,#a9e9ff 45%,#8df0d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;">Pearl Gavel Club.</span></h1>
+        <p>Recognizing the contributors, Executive Committee, and club members who brought this community space together.</p>
+      </div>
+    </section>
+
+    <section class="wrap credits-wrap">
+      <div class="card credit-stage reveal" style="--d:.08s">
+        <div class="crawl-viewport" id="crawlViewport">
+          <div class="crawl-track" id="crawlTrack">
+
+            <div class="crawl-head">
+              <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Pearl Gavel Club Crest" class="crawl-crest">
+              <div class="crawl-club">Pearl Gavel Club</div>
+              <h2 class="crawl-title">End Credits</h2>
+            </div>
+
+            <div class="crawl-block">
+              <div class="crawl-label">Contributors</div>
+              <p class="crawl-note">Crafted, engineered, and refined with care for our fellow Gaveliers.</p>
+              <div class="contributors-list" id="contributorsList">
+                <div class="contributor-row">
+                  <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Contributor 2361" class="contributor-pic">
+                  <div class="contributor-meta">
+                    <span class="contributor-name">Loading contributor…</span>
+                    <span class="contributor-sub">Admission #2361</span>
+                  </div>
+                </div>
+                <div class="contributor-row">
+                  <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Contributor 4671" class="contributor-pic">
+                  <div class="contributor-meta">
+                    <span class="contributor-name">Loading contributor…</span>
+                    <span class="contributor-sub">Admission #4671</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="crawl-divider" aria-hidden="true"></div>
+
+            <div class="crawl-block">
+              <div class="crawl-label">Executive Committee</div>
+              <p class="crawl-note">Special thanks to our ExComs for their cooperation, leadership, feedback, and steady support in making this happen.</p>
+              <div class="crawl-grid" id="excomCreditsGrid">
+                <div class="crawl-role">President</div>
+                <div class="crawl-person" data-excom-slot="president">Gav. Nibushna J. Dheeban</div>
+
+                <div class="crawl-role">Vice President Education</div>
+                <div class="crawl-person" data-excom-slot="vpe">Gav. Ritika Nair</div>
+
+                <div class="crawl-role">Vice President Membership</div>
+                <div class="crawl-person" data-excom-slot="vpm">Gav. Eleanor Louisa Carasco</div>
+
+                <div class="crawl-role">Vice President Public Relations</div>
+                <div class="crawl-person" data-excom-slot="vppr">Gav. Rushil Bhavsar</div>
+
+                <div class="crawl-role">Secretary</div>
+                <div class="crawl-person" data-excom-slot="secretary">Gav. Aleesha Nasrin</div>
+
+                <div class="crawl-role">Treasurer</div>
+                <div class="crawl-person" data-excom-slot="treasurer">Gav. Mohammed Abdurrhaman</div>
+
+                <div class="crawl-role">SAA</div>
+                <div class="crawl-person" data-excom-slot="saa">Gav. Zayed Abdullah</div>
+              </div>
+            </div>
+
+            <div class="crawl-divider" aria-hidden="true"></div>
+
+            <div class="crawl-block">
+              <div class="crawl-label">Club Members</div>
+              <p class="crawl-note" id="membersNote">To all Pearl Gavel Club members &amp; Gaveliers — thank you for filling every meeting with courage, curiosity, and support, and for making all of this happen.</p>
+            </div>
+
+            <div class="crawl-divider" aria-hidden="true"></div>
+
+            <div class="crawl-block crawl-closing">
+              <h3>Thank you for finding your voice.</h3>
+              <p>Podar Pearl School · Al Meshaf · © <span id="crawlYear"></span> Pearl Gavel Club</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="crawl-controls">
+        <button type="button" class="btn-nav" id="crawlPauseBtn">Pause crawl</button>
+        <button type="button" class="btn-nav" id="crawlReplayBtn">Restart crawl</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-inner">
+      <div style="display:flex;align-items:center;gap:11px">
+        <img src="https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png" alt="Pearl Gavel Club Logo" class="brand-logo" style="width:24px;height:24px;box-shadow:none;">
+        <span>© <span id="year"></span> Pearl Gavel Club</span>
+      </div>
+      <div class="foot-links">
+        <a href="/#about">About</a>
+        <a href="/#program">Program</a>
+        <a href="/#excoms">ExComs</a>
+        <a href="mailto:hello@pearlgavelclub.org">Contact</a>
+        <a href="/credits">Credits</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDduauqRyaR-G2QZYok3YZRypC_8VHUffk",
+    authDomain: "pearlgavelclub.firebaseapp.com",
+    projectId: "pearlgavelclub",
+    storageBucket: "pearlgavelclub.firebasestorage.app",
+    messagingSenderId: "1004163489261",
+    appId: "1:1004163489261:web:1980c6c44a24f693e65be4",
+    measurementId: "G-6ZRKC8TWSP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const DEFAULT_CREST = 'https://cdn.phototourl.com/anon/2026-11-17-5f32addc-00d9-4b3c-b6c1-8a2fc1aecbc0.png';
+  const CONTRIBUTOR_ADMS = ['2361', '4671'];
+
+  const yearNow = new Date().getFullYear();
+  document.getElementById('year').textContent = yearNow;
+  document.getElementById('crawlYear').textContent = yearNow;
+
+  function escHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function mapRoleToExcomSlot(roleStr, nameStr) {
+    const r = String(roleStr || '').toLowerCase().trim();
+    if (!r || r === 'gavelier') return '';
+    if (r.includes('president') && !r.includes('vice') && !r.includes('vp')) return 'president';
+    if (r.includes('education') || r === 'vpe') return 'vpe';
+    if (r.includes('membership') || r === 'vpm') return 'vpm';
+    if (r.includes('public relations') || /\bpr\b/.test(r) || r === 'vppr') return 'vppr';
+    if (r.includes('secretary')) return 'secretary';
+    if (r.includes('treasurer')) return 'treasurer';
+    if (r.includes('sergeant') || r === 'saa') return 'saa';
+    const n = String(nameStr || '').toLowerCase();
+    if (n.includes('nibushna')) return 'president';
+    if (n.includes('ritika')) return 'vpe';
+    if (n.includes('eleanor')) return 'vpm';
+    if (n.includes('rushil')) return 'vppr';
+    if (n.includes('aleesha')) return 'secretary';
+    if (n.includes('abdur')) return 'treasurer';
+    if (n.includes('zayed')) return 'saa';
+    return '';
+  }
+
+  function renderContributors(foundMap) {
+    const list = document.getElementById('contributorsList');
+    if (!list) return;
+    list.innerHTML = CONTRIBUTOR_ADMS.map((adm) => {
+      const info = foundMap.get(adm);
+      const name = info && info.name ? `Gav. ${info.name}` : `Gav. #${adm}`;
+      const role = info && info.role ? info.role : 'Contributor';
+      const admLabel = info && info.admissionNo ? info.admissionNo : `P${adm}`;
+      const pic = info && info.imageUrl ? info.imageUrl : DEFAULT_CREST;
+      return `
+        <div class="contributor-row">
+          <img src="${escHtml(pic)}" alt="${escHtml(name)}" class="contributor-pic" onerror="this.src='${DEFAULT_CREST}'">
+          <div class="contributor-meta">
+            <span class="contributor-name">${escHtml(name)}</span>
+            <span class="contributor-sub">${escHtml(role)} · ${escHtml(admLabel)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function applySnapshot(snap) {
+    if (!snap) return;
+    const foundMap = new Map();
+    let totalMembers = 0;
+
+    snap.forEach((docSnap) => {
+      totalMembers++;
+      const data = docSnap.data() || {};
+      const rawAdm = String(data.admissionNo || data.admission || docSnap.id || '').trim();
+      const digits = rawAdm.replace(/\D/g, '');
+      const cleanName = String(data.name || '').trim().replace(/^gav\.?\s*/i, '');
+
+      if (CONTRIBUTOR_ADMS.includes(digits)) {
+        foundMap.set(digits, {
+          name: cleanName,
+          role: String(data.role || '').trim(),
+          admissionNo: rawAdm || `P${digits}`,
+          imageUrl: String(data.imageUrl || '').trim()
+        });
+      }
+
+      const slot = mapRoleToExcomSlot(data.role, data.name);
+      if (slot && cleanName) {
+        const personEl = document.querySelector(`#excomCreditsGrid .crawl-person[data-excom-slot="${slot}"]`);
+        if (personEl) personEl.textContent = `Gav. ${cleanName}`;
+      }
+    });
+
+    renderContributors(foundMap);
+    if (totalMembers >= 10) {
+      const membersNote = document.getElementById('membersNote');
+      if (membersNote) {
+        membersNote.textContent = `To all ${totalMembers} Pearl Gavel Club members & Gaveliers — thank you for filling every meeting with courage, curiosity, and support, and for making all of this happen.`;
+      }
+    }
+  }
+
+  async function loadCreditsFromFirebase() {
+    try {
+      const snap = await getDocs(collection(db, "gaveliers"));
+      applySnapshot(snap);
+      return true;
+    } catch (err) {
+      try {
+        const q = query(
+          collection(db, "gaveliers"),
+          where("admissionNo", "in", ["P2361", "2361", "P4671", "4671"])
+        );
+        const snap = await getDocs(q);
+        applySnapshot(snap);
+        return !snap.empty;
+      } catch (_) {
+        renderContributors(new Map());
+        return false;
+      }
+    }
+  }
+
+  loadCreditsFromFirebase();
+  onAuthStateChanged(auth, (user) => {
+    if (user) loadCreditsFromFirebase();
+  });
+
+  // ==========================================
+  // STICKY NAV & SCROLL REVEAL
+  // ==========================================
+  const nav = document.getElementById('nav');
+  let navTicking = false;
+  function updateNav() {
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+    navTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!navTicking) {
+      navTicking = true;
+      requestAnimationFrame(updateNav);
+    }
+  }, { passive: true });
+  updateNav();
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  // ==========================================
+  // CREDIT CRAWL ENGINE
+  // ==========================================
+  const viewport = document.getElementById('crawlViewport');
+  const track = document.getElementById('crawlTrack');
+  const pauseBtn = document.getElementById('crawlPauseBtn');
+  const replayBtn = document.getElementById('crawlReplayBtn');
+
+  const isReduced = () =>
+    document.documentElement.dataset.motion === 'reduced' ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  let crawlY = 0;
+  let paused = false;
+  let lastT = 0;
+  let started = false;
+  const SPEED_PX_PER_SEC = 42;
+
+  function resetCrawl() {
+    const vh = viewport ? viewport.clientHeight : 480;
+    crawlY = vh * 0.72;
+    if (track) track.style.transform = `translate3d(0, ${crawlY.toFixed(1)}px, 0)`;
+  }
+
+  function stepCrawl(now) {
+    if (!lastT) lastT = now;
+    const dt = Math.min(0.05, Math.max(0, (now - lastT) * 0.001));
+    lastT = now;
+
+    if (isReduced()) {
+      if (track) track.style.transform = '';
+    } else if (!paused && viewport && track) {
+      if (!started) {
+        resetCrawl();
+        started = true;
+      }
+      crawlY -= SPEED_PX_PER_SEC * dt;
+      const trackH = track.offsetHeight;
+      if (crawlY < -trackH - 24) {
+        crawlY = viewport.clientHeight;
+      }
+      track.style.transform = `translate3d(0, ${crawlY.toFixed(1)}px, 0)`;
+    }
+    requestAnimationFrame(stepCrawl);
+  }
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      pauseBtn.textContent = paused ? 'Resume crawl' : 'Pause crawl';
+    });
+  }
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      paused = false;
+      if (pauseBtn) pauseBtn.textContent = 'Pause crawl';
+      started = true;
+      resetCrawl();
+    });
+  }
+
+  resetCrawl();
+  requestAnimationFrame(stepCrawl);
+</script>
+</body>
+</html>
